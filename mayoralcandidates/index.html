@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDK4V4S60M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-JDK4V4S60M');
+  </script>
+
+  <meta charset="utf-8">
+  <title>U.S. Mayoral Candidate Websites (2010–2026) - Hanno Hilbig</title>
+  <meta name="description"
+    content="Archived campaign websites of the winners and runners-up of mayoral elections in the 100 largest U.S. cities, 2010 to 2026, built from Internet Archive captures.">
+  <meta name="author" content="Hanno Hilbig">
+  <link rel="canonical" href="https://www.hannohilbig.com/mayoralcandidates/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="U.S. Mayoral Candidate Websites (2010–2026)">
+  <meta property="og:description" content="Archived campaign website text for the top two candidates in 430 mayoral elections in the 100 largest U.S. cities, 2010 to 2026.">
+  <meta property="og:url" content="https://www.hannohilbig.com/mayoralcandidates/">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="U.S. Mayoral Candidate Websites (2010–2026)">
+  <meta name="twitter:description" content="Archived campaign website text for the top two candidates in 430 mayoral elections in the 100 largest U.S. cities, 2010 to 2026.">
+
+  <link rel="stylesheet" href="../stylesheets/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    /* page-local additions on top of the site stylesheet */
+    .table-scroll { overflow-x: auto; }
+    .table-scroll table { white-space: nowrap; }
+    .table-scroll td:not(:first-child), .table-scroll th:not(:first-child) { text-align: right; }
+    .table-files td, .table-files th { text-align: left !important; }
+    .table-files table { white-space: normal; }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <header class="profile-header">
+      <div class="profile-intro">
+        <h1>U.S. Mayoral Candidate Websites</h1>
+        <p class="title">The 100 largest U.S. cities, 2010&ndash;2026 &middot; Version 1.0 &middot;
+          <a href="../">Hanno Hilbig</a>, University of California, Davis</p>
+        <div class="profile-links">
+          <a href="https://doi.org/10.7910/DVN/IN9WCA">Download data (Harvard Dataverse)</a>
+          <span class="separator">|</span>
+          <a href="https://github.com/hhilbig/mayoral-campaign-websites">Code</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <p>This dataset contains the archived campaign websites of mayoral candidates
+        in the 100 largest U.S. cities between January 2010 and September 2026. For
+        each election, I include the winner and the runner-up. In cities with
+        partisan mayoral primaries &ndash; where the race is often decided in the
+        primary &ndash; the data also include the top two candidates of that primary.
+        All pages were downloaded from the Internet Archive's Wayback Machine, and
+        for each page I keep the archived address as well as the capture date. For
+        questions and comments, please email
+        <a href="mailto:hhilbig@ucdavis.edu">hhilbig@ucdavis.edu</a>.</p>
+
+      <h2>Population</h2>
+      <p>The population consists of all elections that decided who became mayor
+        (i.e. the runoff in cities that hold one) and in which at least two
+        candidates ran. Winners and runners-up are taken from official results.
+        Because the race in cities with partisan primaries is often effectively
+        settled in the primary of the dominant party, I also include, for these
+        cities, the primary of the party that went on to win the general election,
+        along with its top two candidates.</p>
+
+      <h2>Text</h2>
+      <p>For each campaign website, I downloaded all pages the Wayback Machine holds
+        for the period around the election. Pages are counted as usable when they
+        were archived within a year of the election, contain campaign content, are
+        not duplicates of other pages, and are part of the candidate's campaign in
+        this election rather than, e.g., an earlier campaign of the same candidate.
+        I checked the last two conditions with language models for every website
+        and page, and a second model then audited a sample of those decisions.</p>
+
+      <h2>Files</h2>
+      <div class="table-scroll table-files">
+      <table>
+        <thead><tr><th>File</th><th>Rows</th><th>One row is</th></tr></thead>
+        <tbody>
+          <tr><td><code>mayoral_cities.csv</code></td><td>100</td><td>A city</td></tr>
+          <tr><td><code>mayoral_city_years.csv</code></td><td>1,700</td><td>A city and a calendar year</td></tr>
+          <tr><td><code>mayoral_elections.csv</code></td><td>464</td><td>A recorded mayoral election</td></tr>
+          <tr><td><code>mayoral_finalists.csv</code></td><td>882</td><td>A winner or runner-up of a recorded election</td></tr>
+          <tr><td><code>mayoral_page_corpus.parquet</code></td><td>46,466</td><td>An archived campaign web page</td></tr>
+          <tr><td><code>mayoral_finalist_panel.csv</code></td><td>710</td><td>A finalist with usable text, with that text joined</td></tr>
+          <tr><td><code>mayoral_primary_elections.csv</code></td><td>56</td><td>A decisive partisan primary</td></tr>
+          <tr><td><code>mayoral_primary_candidates.csv</code></td><td>105</td><td>A top-two candidate of a decisive primary</td></tr>
+          <tr><td><code>mayoral_primary_panel.csv</code></td><td>63</td><td>A primary candidate with usable text, with that text joined</td></tr>
+          <tr><td><code>mayoral_ledb_crosswalk.csv</code></td><td>882</td><td>A finalist, with the IDs, estimated party and incumbency of the same person in ALGED</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>Coverage</h2>
+      <p>Of the 860 finalists in the 430 elections, 710 (83 percent) have usable
+        text &ndash; 88 percent of winners and 77 percent of runners-up &ndash; and
+        for 71 percent of elections I have text for both finalists. Coverage is
+        somewhat higher in larger cities. Where text is missing, the reason is
+        given in <code>text_status</code>.</p>
+
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Year</th><th>Elections</th><th>Finalists with text</th><th>Winners (%)</th><th>Runners-up (%)</th><th>Both finalists (%)</th></tr></thead>
+        <tbody>
+          <tr><td>2010</td><td>16</td><td>23 of 32</td><td>56</td><td>88</td><td>56</td></tr>
+          <tr><td>2011</td><td>32</td><td>50 of 64</td><td>84</td><td>72</td><td>69</td></tr>
+          <tr><td>2012</td><td>23</td><td>30 of 46</td><td>70</td><td>61</td><td>52</td></tr>
+          <tr><td>2013</td><td>32</td><td>55 of 64</td><td>91</td><td>81</td><td>75</td></tr>
+          <tr><td>2014</td><td>21</td><td>33 of 42</td><td>90</td><td>67</td><td>57</td></tr>
+          <tr><td>2015</td><td>30</td><td>50 of 60</td><td>87</td><td>80</td><td>73</td></tr>
+          <tr><td>2016</td><td>21</td><td>37 of 42</td><td>95</td><td>81</td><td>81</td></tr>
+          <tr><td>2017</td><td>33</td><td>57 of 66</td><td>97</td><td>76</td><td>76</td></tr>
+          <tr><td>2018</td><td>22</td><td>28 of 44</td><td>77</td><td>50</td><td>45</td></tr>
+          <tr><td>2019</td><td>31</td><td>52 of 62</td><td>90</td><td>77</td><td>68</td></tr>
+          <tr><td>2020</td><td>28</td><td>47 of 56</td><td>89</td><td>79</td><td>71</td></tr>
+          <tr><td>2021</td><td>26</td><td>48 of 52</td><td>88</td><td>96</td><td>88</td></tr>
+          <tr><td>2022</td><td>25</td><td>38 of 50</td><td>88</td><td>64</td><td>56</td></tr>
+          <tr><td>2023</td><td>27</td><td>46 of 54</td><td>89</td><td>81</td><td>74</td></tr>
+          <tr><td>2024</td><td>32</td><td>58 of 64</td><td>97</td><td>84</td><td>84</td></tr>
+          <tr><td>2025</td><td>24</td><td>45 of 48</td><td>96</td><td>92</td><td>92</td></tr>
+          <tr><td>2026</td><td>7</td><td>13 of 14</td><td>100</td><td>86</td><td>86</td></tr>
+          <tr><td><b>All</b></td><td><b>430</b></td><td><b>710 of 860</b></td><td><b>88</b></td><td><b>77</b></td><td><b>71</b></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>Linking to other data</h2>
+      <p><code>mayoral_ledb_crosswalk.csv</code> links each finalist to the American
+        Local Government Elections Database (ALGED), which covers mayoral elections
+        up to 2021, and carries over ALGED's estimated party and incumbency; the
+        ALGED IDs in the file can be used to join any other ALGED variable. Because
+        <code>city_id</code> is simply the Census place code, merging with Census
+        data is straightforward; <code>CODEBOOK.md</code> has examples of both
+        joins.</p>
+
+      <h2>Limitations</h2>
+      <p>The main limitation is that the Wayback Machine did not archive every
+        website, or every page of a website, so for some candidates little text is
+        available. I downloaded, for each page, the copy that was archived closest
+        to the final election, which means that coverage is worse for the first
+        round of two-round races. Further, some candidates have far more text than
+        others, and since menus and footers show up on many pages of the same site,
+        I also include a version of the text (<code>text_unique</code>) in which
+        every segment appears only once. A page that was archived before the
+        election can also be older than the campaign. Last, I used AI models to
+        identify and check the websites, and I did not validate these decisions by
+        hand.</p>
+
+      <h2>Terms of use</h2>
+      <p>The compilation and documentation are released under the Creative Commons
+        Attribution 4.0 International license (CC BY 4.0). Copyright in the
+        campaign material remains with the authors. The archived source address of
+        each page is in <code>snap_url</code>; if you hold rights to any of the
+        material and want it removed, please email me at
+        <a href="mailto:hhilbig@ucdavis.edu">hhilbig@ucdavis.edu</a>.</p>
+
+      <h2 id="citation">Citation</h2>
+      <pre>Hilbig, Hanno (2026). Archived Campaign Websites of U.S. Mayoral
+Candidates. Version 1.0. Harvard Dataverse.
+https://doi.org/10.7910/DVN/IN9WCA</pre>
+    </main>
+  </div>
+</body>
+
+</html>

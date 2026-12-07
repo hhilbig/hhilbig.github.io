@@ -88,6 +88,7 @@ Hanno's research examines how structural economic transformations affect politic
 ## Data
 
 - U.S. House (2018-2024) and Senate (2002-2024) Candidate Websites: Archived campaign-website text for 7,353 candidate-years and 799,058 Wayback Machine pages. Available at https://www.hannohilbig.com/candidatewebsites/
+- U.S. Mayoral Candidate Websites (2010-2026): Archived campaign-website text for the winners and runners-up of 430 mayoral elections in the 100 largest U.S. cities, covering 46,466 Wayback Machine pages. Available at https://www.hannohilbig.com/mayoralcandidates/
 - German Bundestag Candidate Websites (2017, 2021, 2025), with Vincent Heddesheimer: A candidate-year panel of 8,600 Bundestag candidates' campaign websites, with topic attention, campaign style and mobilization tools for 2,410 candidate-years. Available at https://www.hannohilbig.com/bundestagcandidates/
 - CLARA: Communication of Local German Party Associations, Recorded Annually (2015-2026): A chapter-year panel of 2,635 local German party organizations, including leadership, issue emphasis, and 278,638 archived news articles. Available at https://www.hannohilbig.com/localparties/
 - GERDA (German Election Database): Harmonized German election results for municipalities, counties, and constituencies. Data: https://www.german-elections.com/; R package: https://github.com/hhilbig/gerda; Python package: https://github.com/hhilbig/gerda-py
