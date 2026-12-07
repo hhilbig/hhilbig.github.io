@@ -67,3 +67,6 @@ Thumbs.db
 
 # Archived local-only material (not published)
 /archive/
+
+# Local tracking-link list for social posts (not published)
+UTM_LINKS.md
