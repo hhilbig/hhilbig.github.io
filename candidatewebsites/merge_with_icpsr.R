@@ -1,7 +1,7 @@
 library(dplyr)
 library(readr)
 
-# Stack ICPSR 226001 with panel_icpsr_compat.csv.
+# Stack ICPSR 226001 with the general-election House rows of panel_icpsr_compat.csv.
 merge_icpsr <- function(icpsr_dir, extension_file) {
   extension_raw <- read_csv(extension_file, show_col_types = FALSE)
   topic_cols <- grep("^icpsr_topic_", names(extension_raw), value = TRUE)
@@ -31,6 +31,7 @@ merge_icpsr <- function(icpsr_dir, extension_file) {
     )
 
   extension <- extension_raw |>
+    filter(office == "house", icpsr_compatible) |>
     transmute(
       candidate = candidate_icpsr, state,
       district = as.character(district_id), year, party, office,

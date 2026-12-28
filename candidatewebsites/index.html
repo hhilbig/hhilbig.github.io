@@ -14,26 +14,26 @@
   </script>
 
   <meta charset="utf-8">
-  <title>U.S. House (2018–2024) and Senate (2002–2024) Candidate Websites | Hanno Hilbig</title>
+  <title>U.S. House (2018–2026) and Senate (2002–2026) Candidate Websites | Hanno Hilbig</title>
   <meta name="description"
-    content="A panel of archived campaign website text for U.S. House and Senate candidates, 2002–2024. The dataset extends ICPSR 226001.">
+    content="A panel of campaign website text for U.S. House and Senate candidates, 2002–2026. The dataset extends ICPSR 226001.">
   <meta name="author" content="Hanno Hilbig">
   <link rel="canonical" href="https://www.hannohilbig.com/candidatewebsites/">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="U.S. House (2018–2024) and Senate (2002–2024) Candidate Websites">
-  <meta property="og:description" content="Archived campaign website text for U.S. House and Senate candidates, extending ICPSR 226001 through 2024 and adding Senate elections from 2002 onward.">
+  <meta property="og:title" content="U.S. House (2018–2026) and Senate (2002–2026) Candidate Websites">
+  <meta property="og:description" content="Campaign website text for U.S. House and Senate candidates, extending ICPSR 226001 through 2026 and adding Senate elections from 2002 onward.">
   <meta property="og:url" content="https://www.hannohilbig.com/candidatewebsites/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.hannohilbig.com/candidatewebsites/carousel/01_long_run_partisan_gaps.png">
-  <meta property="og:image:alt" content="Party differences in topic attention among U.S. House candidates from 2002 to 2024.">
+  <meta property="og:image:alt" content="Party differences in topic attention among U.S. House candidates from 2002 to 2026.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="U.S. House (2018–2024) and Senate (2002–2024) Candidate Websites">
-  <meta name="twitter:description" content="Archived campaign website text for U.S. House and Senate candidates, 2002–2024.">
+  <meta name="twitter:title" content="U.S. House (2018–2026) and Senate (2002–2026) Candidate Websites">
+  <meta name="twitter:description" content="Campaign website text for U.S. House and Senate candidates, 2002–2026.">
   <meta name="twitter:image" content="https://www.hannohilbig.com/candidatewebsites/carousel/01_long_run_partisan_gaps.png">
-  <meta name="twitter:image:alt" content="Party differences in topic attention among U.S. House candidates from 2002 to 2024.">
+  <meta name="twitter:image:alt" content="Party differences in topic attention among U.S. House candidates from 2002 to 2026.">
 
   <link rel="stylesheet" href="styles.css?v=20260821b">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,8 +60,8 @@
     <header class="profile-header">
       <div class="profile-intro">
         <h1>U.S. Candidate Websites</h1>
-        <p class="scope">House (2018&ndash;2024) &middot; Senate (2002&ndash;2024)</p>
-        <p class="title">Archived campaign website text &middot; Version 2.0 &middot;
+        <p class="scope">House (2018&ndash;2026) &middot; Senate (2002&ndash;2026)</p>
+        <p class="title">Campaign website text &middot; Version 6.0 &middot;
           <a href="../">Hanno Hilbig</a>, University of California, Davis</p>
         <div class="profile-links">
           <a href="https://doi.org/10.7910/DVN/BZ2JRS">Download data</a>
@@ -82,51 +82,60 @@
     </nav>
 
     <main id="main-content">
-      <p>This dataset compiles 799,058 archived pages for 7,353 U.S. House and Senate
+      <p>This dataset compiles 896,487 pages for 9,074 U.S. House and Senate
         candidate-years. The dataset expands a prior dataset,
         <a href="https://doi.org/10.3886/E226001V1">ICPSR 226001</a>, with House
-        candidates from 2018 through 2024 and Senate candidates from 2002
-        through 2024. The 2018+ House candidate dataset can be merged to the Di Tella et al. dataset to form one long panel. For questions and comments, please email <a href="mailto:hhilbig@ucdavis.edu">hhilbig@ucdavis.edu</a>.</p>
+        candidates from 2018 through 2026 and Senate candidates from 2002
+        through 2026. The 2018+ House candidate dataset can be merged to the Di Tella et al. dataset to form one long panel. For questions and comments, please email <a href="mailto:hhilbig@ucdavis.edu">hhilbig@ucdavis.edu</a>.</p>
 
       <h2 id="data">How the data were built</h2>
-      <p>The campaign websites were identified from FEC records and Wikidata. Site data comes from
+      <p>The population is all Democratic and Republican candidates in FEC records. For 2002
+        through 2024, campaign websites were identified from FEC records and Wikidata, and site data comes from
         the Wayback Machine, where a crawler followed homepage
-        links one level deep. The coded variables reproduce Di Tella et al.'s
+        links one level deep. For 2026, I searched for a website for every candidate. The 2026 text combines
+        Wayback Machine captures with copies I made directly from the websites between September 14 and November 5, 2026. The coded variables reproduce Di Tella et al.'s
         text filter and measurement rules, which enables the combined use of the two datasets.</p>
 
       <h2>What the data contain</h2>
       <ul>
-        <li><b>Text from each page</b>, with its archived source URL.</li>
+        <li><b>Text from each page</b>, with its archived source URL or, for direct 2026 copies, the page address.</li>
         <li><b>A panel by candidate and year</b>, using the longest snapshot.</li>
+        <li><b>Issue statements (460,913), biography facts (75,509), and endorsements (213,917)</b>,
+          extracted from the pages by an open-weight language model. Each record quotes its source page. About half of the rows are
+          repeats from pages archived several times, which <code>candidate_record_key</code> identifies. In a check by a research assistant, 36 of 50 issue records, 18 of 20
+          biography records, and all 50 endorsement records were accepted.</li>
         <li><b>Measures compatible with ICPSR 226001</b> of length, lexical diversity, word
           rarity, and attention to 31 Manifesto Project topics. These topics do not measure position or stance of candidates. </li>
-        <li><b>FEC IDs</b> for every record and DIME IDs for 79 percent.</li>
-        <li><b>An attempt roster</b>, including failed captures.</li>
+        <li><b>FEC IDs</b> for every record and DIME IDs for 68 percent (79 percent before 2026).</li>
+        <li><b>A roster of all 18,697 candidate-years</b>, including those without a URL or captured text.</li>
+        <li><b>Pairs of 2026 website copies</b> before and after each primary, runoff, and general election.</li>
       </ul>
 
       <h2 id="coverage">Coverage and limitations</h2>
-      <p>Of 9,848 URL attempts, 7,353 yielded archived text. Capturing a website requires a
-        findable campaign website and a Wayback Machine entry for a given election year. The data contains the initial roster, which allows users to measure coverage.</p>
+      <p>Of 18,697 candidate-years, 12,083 have a website URL and 9,074 have text. Before 2026, capturing a website requires a
+        findable campaign website and a Wayback Machine entry for a given election year. The data contains the full roster, which allows users to measure coverage.</p>
 
-      <p>House coverage (i.e. websites captured among Democratic and Republican candidates in official general election returns) is 69 to
-        76 percent from 2018 onward. Senate coverage rises from 17 percent in
-        2002 to about 70 percent after 2008. For House candidates, weighting coverage by votes raises it by about four percentage points. This is because missing sites tend to belong to
-        candidates who received fewer votes.</p>
+      <p>House coverage (i.e. websites captured among Democratic and Republican candidates in the general election) is 70 to
+        78 percent from 2018 onward. Senate coverage rises from 17 percent in
+        2002 to between 66 and 78 percent from 2008 onward. For House candidates, weighting coverage by votes raises it by about four percentage points. This is because missing sites tend to belong to
+        candidates who received fewer votes. For 2026, general election candidates come from Wikipedia candidate lists, because official returns are not yet published. This
+        status is provisional, and coverage cannot yet be weighted by votes.</p>
 
                 <figure class="figure">
           <img src="carousel/02_ballot_coverage.png" width="3420" height="2160" loading="lazy" decoding="async"
                alt="Website capture rates for House and Senate candidates in general elections. Coverage weighted by votes exceeds unweighted coverage in most years.">
           <figcaption>Share of Democratic and Republican candidates in general elections
             with captured websites. Dashed lines weight candidates
-            by votes received.</figcaption>
+            by votes received, which are not yet available for 2026.</figcaption>
         </figure>
 
-      <p>The dataset comes with a number of limitations. First, 11 percent of records contain
+      <p>The dataset comes with a number of limitations. First, 9 percent of records contain
         little or no text. To measure this, I implemented a <code>text_quality</code> flag. Second,
         pages captured after the election may reflect changed domains, so the main measures based on full sites have
         <code>_preelec</code> versions. Third, linked pages can come from nearby
-        dates. Finally, the median record spans 255 days. Pooled
-        comparisons are therefore more reliable than changes within candidates.</p>
+        dates. Fourth, the median record spans 232 days. Pooled
+        comparisons are therefore more reliable than changes within candidates. Finally, direct 2026 copies hold more pages than archived
+        copies, so text length and page counts in 2026 are not comparable with earlier years.</p>
 
       <h2 id="validation">Validation</h2>
       <p>I run a number of descriptive checks to validate the data. First,
@@ -150,43 +159,43 @@
       <p class="muted" style="font-size:0.88em">Character and word counts are
         identical; the remaining correlations are at least 0.9991.</p>
 
-      <p>Median document length rises by seven percent at the dataset boundary,
-        from 1,678 characters in 2016 to 1,789 in 2018. Visualizing this (see below) suggests a
-        smooth upward trend in document length that can be observed across the two datasets.</p>
+      <p>Median document length rises by six percent at the dataset boundary,
+        from 1,678 characters in 2016 to 1,778 in 2018. Visualizing this (see below) suggests a
+        smooth upward trend in document length that can be observed across the two datasets. I leave out 2026, where text length is not comparable.</p>
 
       <figure class="figure">
         <img src="boundary_continuity.png" width="3330" height="1890" loading="lazy" decoding="async"
-             alt="Median characters per House candidate and election year from 2002 to 2024. The Di Tella et al. series reaches 1,678 in 2016; this dataset continues from 1,789 in 2018 to 2,082 in 2024.">
+             alt="Median characters per House candidate and election year from 2002 to 2024. The Di Tella et al. series reaches 1,678 in 2016; this dataset continues from 1,778 in 2018 to 2,081 in 2024.">
         <figcaption>Median characters among Democratic and Republican House
           candidates in general elections. The source changes after 2016.</figcaption>
       </figure>
 
       <p>An additional check on the validity of coded topics uses DIME CF-scores. Below, I show the
-        correlation between CF-scores and topic attention across all records that can be linked to DIME.
+        correlation between CF-scores and topic attention across all general election records with a CF-score, which are not available for 2026.
       Topic attention correlations are as expected. I note, however, that correlations within each party are much weaker.
       This suggests that the topics can distinguish parties but perform worse at measuring ideology within parties.</p>
 
       <figure class="figure">
         <img src="external_validity_cfscore.png" width="3780" height="1980" loading="lazy" decoding="async"
-             alt="Three panels of correlations between topic attention and DIME CF-scores, for ballot candidates pooled and separately for Democrats and Republicans. The pooled panel ranges from Welfare State at minus 0.34 to Free Market Economy at plus 0.23; both party panels are concentrated near zero.">
+             alt="Three panels of correlations between topic attention and DIME CF-scores, for ballot candidates pooled and separately for Democrats and Republicans. The pooled panel ranges from Welfare State at minus 0.34 to Free Market Economy at plus 0.24; both party panels are concentrated near zero.">
         <figcaption>Correlation between topic attention and DIME CF-scores.
           Higher CF-scores indicate more conservative candidates.</figcaption>
       </figure>
 
       <h2 id="merge">Merging with the ICPSR data</h2>
-      <p>The compatible panel can be appended to the 5,267 candidate-years
-        in ICPSR 226001, producing 12,620 candidate-years. I have included R code for this here:
+      <p>The 3,210 House candidate-years of general election candidates in this dataset can be appended to the 5,267 candidate-years
+        in ICPSR 226001, producing 8,477 candidate-years. I have included R code for this here:
         <a href="merge_with_icpsr.R" download>download the merge script</a>.</p>
 
       <h2>Data and documentation</h2>
-      <p>The README, codebook, and manifest document the five data files. The
-        <a href="release_roster.csv">attempt roster</a> and
+      <p>The README, codebooks, and manifests on Dataverse document all data files. The
+        <a href="release_roster.csv">candidate roster</a> and
         <a href="diagnostics/diagnostics_manifest.json">diagnostics manifest</a>
-        are also available here. Every text row records its archived source URL.</p>
+        are also available here.</p>
 
       <h2 id="citation">Citation</h2>
-      <pre>Hilbig, Hanno (2026). U.S. House (2018-2024) and Senate
-(2002-2024) Candidate Websites. Version 2.0. Harvard Dataverse.
+      <pre>Hilbig, Hanno (2026). U.S. House (2018-2026) and Senate
+(2002-2026) Candidate Websites. Version 6.0. Harvard Dataverse.
 https://doi.org/10.7910/DVN/BZ2JRS</pre>
       <p>Please also cite the original dataset this one extends, in case you use both of them:</p>
       <pre>Di Tella, Rafael, Randy Kotti, Caroline Le Pennec and Vincent Pons
@@ -201,7 +210,7 @@ during U.S. and French Elections. openICPSR 226001.</pre>
 
         <figure class="figure">
           <img src="carousel/01_long_run_partisan_gaps.png" width="3420" height="2160" loading="lazy" decoding="async"
-               alt="Party differences in topic attention among House candidates in general elections from 2002 to 2024. The Democratic advantage in welfare state attention widens, while military and law and order attention lean Republican.">
+               alt="Party differences in topic attention among House candidates in general elections from 2002 to 2026. The Democratic advantage in welfare state attention widens, while military and law and order attention lean Republican.">
           <figcaption>Democratic minus Republican topic attention among House
             candidates in general elections. The source changes after 2016.</figcaption>
         </figure>

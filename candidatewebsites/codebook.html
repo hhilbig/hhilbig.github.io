@@ -1,3 +1,6 @@
+<!doctype html>
+<html lang="en">
+<head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDK4V4S60M"></script>
   <script>
@@ -8,19 +11,125 @@
     gtag('config', 'G-JDK4V4S60M');
   </script>
 
-<h1
-id="codebook-u.s.-house-20182024-and-senate-20022024-candidate-websites">Codebook:
-U.S. House (2018–2024) and Senate (2002–2024) candidate websites</h1>
-<h2 id="keys-and-missing-values">Keys and missing values</h2>
-<p><code>candidate_cycle_id</code>, which combines the canonical FEC
-candidate ID and election year, links all five files. A
-<code>cand_id</code> can appear in more than one year. Empty CSV cells
-and Parquet nulls denote missing values. An empty archived text string
-means that extraction returned no text.</p>
-<h2 id="raw_corpus.parquet"><code>raw_corpus.parquet</code></h2>
-<p>One row is one archived page at one snapshot date. The file has
-799,058 rows.</p>
-<table>
+  <meta charset="utf-8">
+  <title>Codebook - U.S. Candidate Websites - Hanno Hilbig</title>
+  <meta name="author" content="Hanno Hilbig">
+  <link rel="canonical" href="https://www.hannohilbig.com/candidatewebsites/codebook.html">
+  <link rel="stylesheet" href="styles.css?v=20260821b">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    .table-scroll { overflow-x: auto; }
+    table { font-size: 0.9em; }
+    td, th { padding: 0.3rem 0.6rem; vertical-align: top; }
+    td code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="profile-header">
+      <div class="profile-intro">
+        <h1>Codebook</h1>
+        <p class="title">U.S. House (2018&ndash;2026) and Senate (2002&ndash;2026) candidate websites &middot; Version 6.0<br>
+          <a href="./">&larr; back to the dataset page</a></p>
+      </div>
+    </header>
+    <main>
+<p>This codebook describes the data files of version 6.0. The section
+“2026 rows” gives the fields that differ for the 2026 election.</p>
+<h2 id="file-relationships-keys-and-missing-values">File relationships,
+keys, and missing values</h2>
+<p>The release contains a full population of 18,697 candidate-years and
+observed website text for 9,074 of them.</p>
+<p><code>candidate_cycle_id</code> links the data files. It combines the
+canonical FEC candidate ID and election year. It identifies a
+candidacy-year, not a person across years or offices. Within-file keys
+are:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Unique key</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>candidate_year_universe.csv</code></td>
+<td><code>candidate_cycle_id</code></td>
+</tr>
+<tr class="even">
+<td><code>release_roster.csv</code></td>
+<td><code>candidate_cycle_id</code></td>
+</tr>
+<tr class="odd">
+<td><code>candidate_year_provenance.csv</code></td>
+<td><code>candidate_cycle_id</code></td>
+</tr>
+<tr class="even">
+<td><code>raw_corpus.parquet</code></td>
+<td>No single row ID before 2026; <code>page_id</code> for 2026
+rows</td>
+</tr>
+<tr class="odd">
+<td><code>panel_snapshot_day.parquet</code></td>
+<td><code>candidate_cycle_id</code>, <code>snap_day</code>,
+<code>page_scope</code></td>
+</tr>
+<tr class="even">
+<td><code>panel_candidate_year.csv</code></td>
+<td><code>candidate_cycle_id</code></td>
+</tr>
+<tr class="odd">
+<td><code>panel_icpsr_compat.csv</code></td>
+<td><code>candidate_cycle_id</code></td>
+</tr>
+<tr class="even">
+<td><code>candidate_crosswalk.csv</code></td>
+<td><code>candidate_cycle_id</code></td>
+</tr>
+<tr class="odd">
+<td><code>event_pairs_2026.csv</code></td>
+<td><code>cand_id</code>, <code>event_id</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Empty CSV cells and Parquet nulls denote missing values. An empty
+<code>text_snap_content</code> string means that extraction returned no
+text for that raw page. Missing text-derived values do not mean zero;
+the snapshot and provenance status fields explain whether text or a
+requested scope was observed.</p>
+<p>Party fields retain file-level backward compatibility.
+<code>raw_corpus.parquet</code>,
+<code>panel_snapshot_day.parquet</code>, and
+<code>panel_icpsr_compat.csv</code> use <code>democrat</code> and
+<code>republican</code>. <code>panel_candidate_year.csv</code>,
+<code>candidate_crosswalk.csv</code>,
+<code>candidate_year_universe.csv</code>,
+<code>release_roster.csv</code>, and
+<code>candidate_year_provenance.csv</code> use <code>D</code> and
+<code>R</code>. Minnesota Democratic-Farmer-Labor FEC records map to
+<code>D</code>. The crosswalk also supplies <code>party_full</code>.</p>
+<p>Dates and timestamps are UTC values (Wayback values for 2002 through
+2024). A day is an eight-digit integer in <code>YYYYMMDD</code> form. A
+full timestamp is normally a fourteen-character
+<code>YYYYMMDDHHMMSS</code> string. The raw validator accepts an
+observed Wayback value with 8 through 14 digits and derives the day from
+its first eight digits.</p>
+<h2 id="population-and-shared-contest-concepts">Population and shared
+contest concepts</h2>
+<p>The population begins with same-election-year Democratic, Republican,
+and Minnesota Democratic-Farmer-Labor FEC records. It covers House
+elections in 2018–2026 and Senate elections in 2002–2026. Senate rows
+are restricted to state-years with a general election. Reviewed ballot
+exceptions are added, and reviewed state legislative records are
+removed. FEC candidate status is descriptive and does not filter the
+population.</p>
+<p>The following concepts recur across files; no single file necessarily
+contains every field in this table:</p>
+<div class="table-scroll"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -33,350 +142,109 @@ means that extraction returned no text.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>candidate_cycle_id</code></td>
-<td>Canonical candidate-year identifier</td>
+<td><code>cand_id</code></td>
+<td>Reviewed canonical FEC candidate identifier</td>
 </tr>
 <tr class="even">
-<td><code>cand_id</code></td>
-<td>Canonical FEC candidate identifier</td>
+<td><code>source_cand_id</code></td>
+<td>FEC identifier attached to the source record or capture before
+canonical review; it can differ from <code>cand_id</code></td>
+</tr>
+<tr class="odd">
+<td><code>candidate_cycle_id</code></td>
+<td>Canonical <code>cand_id</code> plus election year; the public
+candidate-year key</td>
+</tr>
+<tr class="even">
+<td><code>candidate</code></td>
+<td>Cleaned display name based on the FEC record</td>
 </tr>
 <tr class="odd">
 <td><code>candidate_icpsr</code></td>
-<td>Display name in <code>Last, First</code> form</td>
+<td>Display name, normally in <code>Last, First</code> form, used for
+ICPSR compatibility</td>
 </tr>
 <tr class="even">
 <td><code>name_key</code></td>
-<td>Lowercase normalized name used for compatibility only</td>
+<td>Lowercase normalized name retained for compatibility; it is not used
+as a person identifier</td>
 </tr>
 <tr class="odd">
-<td><code>bonica_rid</code></td>
-<td>DIME recipient identifier; missing when unmatched</td>
-</tr>
-<tr class="even">
 <td><code>state</code></td>
 <td>Two-letter postal abbreviation</td>
 </tr>
-<tr class="odd">
-<td><code>district</code></td>
-<td>House district; missing for Senate</td>
-</tr>
 <tr class="even">
-<td><code>district_id</code></td>
-<td>Two-letter state plus two-digit House district; missing for
-Senate</td>
-</tr>
-<tr class="odd">
 <td><code>office</code></td>
 <td><code>house</code> or <code>senate</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>year</code></td>
-<td>Election year</td>
-</tr>
-<tr class="odd">
-<td><code>party</code></td>
-<td><code>democrat</code> or <code>republican</code></td>
+<td>Target election year</td>
 </tr>
 <tr class="even">
-<td><code>cand_election_yr</code></td>
-<td>Election year recorded in the FEC candidate master file</td>
-</tr>
-<tr class="odd">
-<td><code>cand_status</code></td>
-<td>FEC candidate status code; descriptive, not a release filter</td>
-</tr>
-<tr class="even">
-<td><code>universe_source</code></td>
-<td><code>same_year_fec</code> or <code>ballot_override</code></td>
-</tr>
-<tr class="odd">
-<td><code>on_ballot</code></td>
-<td>Whether the candidate matches a Democratic or Republican general
-election return</td>
-</tr>
-<tr class="even">
-<td><code>stage</code></td>
-<td><code>2</code> for candidates in general elections; missing
-otherwise</td>
-</tr>
-<tr class="odd">
-<td><code>data_source</code></td>
-<td><code>general_wayback</code> for ballot candidates;
-<code>election_year_wayback</code> otherwise</td>
-</tr>
-<tr class="even">
-<td><code>candidate_year_stage</code></td>
-<td>Candidate/year/stage key compatible with ICPSR 226001; missing off
-ballot</td>
-</tr>
-<tr class="odd">
-<td><code>date</code></td>
-<td>Internet Archive snapshot timestamp</td>
-</tr>
-<tr class="even">
-<td><code>urlkey</code></td>
-<td>Archived page URL or normalized source URL</td>
-</tr>
-<tr class="odd">
-<td><code>snap_url</code></td>
-<td>Internet Archive snapshot URL</td>
-</tr>
-<tr class="even">
-<td><code>page_type</code></td>
-<td>Page classification such as homepage, issues, biography, or
-other</td>
-</tr>
-<tr class="odd">
-<td><code>n_char</code></td>
-<td>Extracted character count for the page</td>
-</tr>
-<tr class="even">
-<td><code>n_words</code></td>
-<td>Extracted word count for the page</td>
-</tr>
-<tr class="odd">
-<td><code>n_tags</code></td>
-<td>Number of visible text components delimited by <code>#+#</code>
-before the ICPSR 226001 text filter</td>
-</tr>
-<tr class="even">
-<td><code>n_clean_tags</code></td>
-<td>Number of those components retained by the ICPSR 226001 text
-filter</td>
-</tr>
-<tr class="odd">
-<td><code>n_snap</code></td>
-<td>Number of distinct snapshot dates available for the
-candidate-year</td>
-</tr>
-<tr class="even">
-<td><code>text_snap_content</code></td>
-<td>Extracted page text</td>
-</tr>
-</tbody>
-</table>
-<h2
-id="panel_candidate_year.csv"><code>panel_candidate_year.csv</code></h2>
-<p>One row is one captured candidate-year. The file has 7,353 rows and
-selects the snapshot date with the greatest total extracted text.</p>
-<p>The file repeats the identity and population fields defined
-above.</p>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Field</th>
-<th>Definition</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>source_cand_id</code></td>
-<td>FEC ID attached to the original capture when it differs from the
-reviewed canonical ID</td>
-</tr>
-<tr class="even">
-<td><code>sel_date</code></td>
-<td>Selected Internet Archive snapshot timestamp</td>
-</tr>
-<tr class="odd">
-<td><code>n_snapshots_available</code></td>
-<td>Distinct snapshot dates observed for the candidate-year</td>
-</tr>
-<tr class="even">
-<td><code>n_pages</code></td>
-<td>Pages included from the selected snapshot</td>
-</tr>
-<tr class="odd">
-<td><code>page_types</code></td>
-<td>Semicolon-separated page types present</td>
-</tr>
-<tr class="even">
-<td><code>urlkey</code></td>
-<td>Campaign website URL represented by the selected snapshot</td>
-</tr>
-<tr class="odd">
-<td><code>text</code></td>
-<td>Selected pages concatenated with <code>#+#</code> separators</td>
-</tr>
-<tr class="even">
-<td><code>n_char</code></td>
-<td>Total extracted characters in <code>text</code></td>
-</tr>
-<tr class="odd">
-<td><code>n_words</code></td>
-<td>Total extracted words in <code>text</code></td>
-</tr>
-<tr class="even">
-<td><code>text_quality</code></td>
-<td><code>usable</code>, <code>thin</code>, or <code>empty</code>, based
-on documented length and placeholder rules</td>
-</tr>
-</tbody>
-</table>
-<h2 id="panel_icpsr_compat.csv"><code>panel_icpsr_compat.csv</code></h2>
-<p>One row is one captured candidate-year. The file has 7,353 rows and
-repeats the panel’s identity fields. <code>icpsr_compatible</code> is
-identical to <code>on_ballot</code>.</p>
-<p>The remaining fields form repeated measurement families:</p>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Field or prefix</th>
-<th>Definition</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>candidate_icpsr</code></td>
-<td>Candidate name in a display form compatible with ICPSR 226001</td>
-</tr>
-<tr class="even">
-<td><code>name_key</code></td>
-<td>Normalized name compatible with ICPSR 226001</td>
+<td><code>district</code></td>
+<td>Normalized House district; <code>0</code> is at-large or territorial
+and Senate is missing</td>
 </tr>
 <tr class="odd">
 <td><code>district_id</code></td>
-<td>State and two-digit House district; missing for Senate</td>
+<td>State plus two-digit House district; Senate is missing</td>
+</tr>
+<tr class="even">
+<td><code>cand_election_yr</code></td>
+<td>Candidate election year recorded in the FEC candidate file</td>
+</tr>
+<tr class="odd">
+<td><code>cand_status</code></td>
+<td>FEC candidate status code; metadata only</td>
+</tr>
+<tr class="even">
+<td><code>universe_source</code></td>
+<td><code>same_year_fec</code> or reviewed
+<code>ballot_override</code></td>
+</tr>
+<tr class="odd">
+<td><code>on_ballot</code></td>
+<td>Match to a Democratic or Republican official general-election return
+(name, state, district, and party). One returns row flags one FEC ID.
+The returns do not cover the territorial delegates</td>
 </tr>
 <tr class="even">
 <td><code>general_votes</code></td>
-<td>Candidate votes in the matched general election return; missing off
-ballot</td>
+<td>Candidate votes in the matched general-election return; missing when
+<code>on_ballot</code> is false. The value is the returns value: for an
+unopposed candidate it can be 1 or -1 (10 rows), and for a contest with
+a later runoff it is the first-round count</td>
 </tr>
 <tr class="odd">
-<td><code>icpsr_n_char*</code>, <code>icpsr_n_words*</code></td>
-<td>Mean extracted character and word counts</td>
+<td><code>stage</code></td>
+<td><code>2</code> for matched general-election candidates; missing
+otherwise</td>
 </tr>
 <tr class="even">
-<td><code>icpsr_n_tags*</code>, <code>icpsr_n_clean_tags*</code></td>
-<td>Mean visible text component counts before and after the ICPSR 226001
-text filter</td>
+<td><code>data_source</code></td>
+<td><code>general_wayback</code> for matched general-election candidates
+and <code>election_year_wayback</code> otherwise</td>
 </tr>
 <tr class="odd">
-<td><code>icpsr_ttr_approx*</code>, <code>icpsr_mattr_approx*</code>,
-<code>icpsr_entropy_approx*</code></td>
-<td>Approximate lexical diversity measures</td>
-</tr>
-<tr class="even">
-<td><code>icpsr_n_valid_snap*</code>,
-<code>icpsr_n_valid_pages*</code></td>
-<td>Valid snapshot and page counts</td>
-</tr>
-<tr class="odd">
-<td><code>icpsr_max_pages_1day</code>,
-<code>icpsr_share_pages_runaway</code>,
-<code>icpsr_runaway_flag</code></td>
-<td>Diagnostics for unusually dense crawls within one day</td>
-</tr>
-<tr class="even">
-<td><code>icpsr_topic_&lt;topic&gt;</code></td>
-<td>Share assigned to the named topic across all valid pages</td>
-</tr>
-<tr class="odd">
-<td><code>icpsr_topic_&lt;topic&gt;_home</code></td>
-<td>Share assigned to the named topic using only the homepage</td>
-</tr>
-<tr class="even">
-<td>fields ending <code>_home</code></td>
-<td>Version of the base measure using only the homepage</td>
-</tr>
-<tr class="odd">
-<td>fields ending <code>_preelec</code></td>
-<td>Version restricted to snapshots on or before Election Day</td>
-</tr>
-<tr class="even">
-<td><code>icpsr_first_snap_day</code>,
-<code>icpsr_last_snap_day</code></td>
-<td>First and last valid snapshot dates</td>
-</tr>
-<tr class="odd">
-<td><code>icpsr_snap_span_days</code></td>
-<td>Days between first and last valid snapshots</td>
+<td><code>candidate_year_stage</code></td>
+<td>ICPSR-compatible candidate/year/stage key; populated only for
+matched general-election candidates</td>
 </tr>
 </tbody>
-</table>
-<p>Topic shares are proportions that measure emphasis, not policy
-position. They are missing when no valid text supports the measure.
-Counts are nonnegative. Lexical diversity measures are missing when the
-required text is absent.</p>
+</table></div>
 <h2
-id="candidate_crosswalk.csv"><code>candidate_crosswalk.csv</code></h2>
-<p>One row is one captured candidate-year. The file has 7,353 rows and
-adds these links to the shared identity fields:</p>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Field</th>
-<th>Definition</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>district_i</code></td>
-<td>Numeric House district used during matching</td>
-</tr>
-<tr class="even">
-<td><code>fec_raw_name</code></td>
-<td>Candidate name as recorded in the source FEC file</td>
-</tr>
-<tr class="odd">
-<td><code>cand_ici</code></td>
-<td>FEC incumbent/challenger/open seat code</td>
-</tr>
-<tr class="even">
-<td><code>bonica_rid</code></td>
-<td>DIME recipient identifier</td>
-</tr>
-<tr class="odd">
-<td><code>ICPSR</code>, <code>NID</code></td>
-<td>DIME/ICPSR identity fields; missing when unmatched</td>
-</tr>
-<tr class="even">
-<td><code>cfscore</code>, <code>cfscore_dyn</code></td>
-<td>Static and cycle-specific DIME campaign finance scores</td>
-</tr>
-<tr class="odd">
-<td><code>dwnom1</code>, <code>dwnom2</code></td>
-<td>DW-NOMINATE dimensions linked through DIME; missing for candidates
-who have not held office</td>
-</tr>
-<tr class="even">
-<td><code>seat</code>, <code>dime_district</code>,
-<code>dime_ico</code></td>
-<td>DIME seat, district, and incumbency fields</td>
-</tr>
-<tr class="odd">
-<td><code>lname</code>, <code>fname</code></td>
-<td>DIME normalized name components</td>
-</tr>
-<tr class="even">
-<td><code>candidate_icpsr</code>, <code>name_key</code>,
-<code>party_full</code>, <code>district_id</code></td>
-<td>Display fields compatible with ICPSR 226001</td>
-</tr>
-<tr class="odd">
-<td><code>general_votes</code></td>
-<td>Votes in the matched general election return; missing off
-ballot</td>
-</tr>
-</tbody>
-</table>
-<h2 id="release_roster.csv"><code>release_roster.csv</code></h2>
-<p>One row is one included candidate-year with a URL attempt. The file
-has 9,848 rows and is the denominator for collection coverage.</p>
-<table>
+id="candidate_year_universe.csv-and-release_roster.csv"><code>candidate_year_universe.csv</code>
+and <code>release_roster.csv</code></h2>
+<p>Each file has 18,697 rows and 29 columns. One row is one
+candidate-year in the full population, including candidates without a
+historical URL record or a released capture.
+<code>release_roster.csv</code> is an identical compatibility alias of
+<code>candidate_year_universe.csv</code>; new work should prefer the
+explicit universe name.</p>
+<h3 id="identity-contest-and-geography-fields">Identity, contest, and
+geography fields</h3>
+<div class="table-scroll"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -390,52 +258,1843 @@ has 9,848 rows and is the denominator for collection coverage.</p>
 <tbody>
 <tr class="odd">
 <td><code>candidate_cycle_id</code>, <code>cand_id</code>,
-<code>cand_election_yr</code>, <code>cand_status</code></td>
-<td>Canonical FEC identity and metadata</td>
+<code>source_cand_id</code></td>
+<td>Public candidate-year key and canonical/source FEC identifiers
+defined above</td>
 </tr>
 <tr class="even">
-<td><code>candidate</code>, <code>state</code>, <code>district</code>,
-<code>office</code>, <code>year</code>, <code>party</code></td>
-<td>Candidate and contest fields</td>
+<td><code>cand_election_yr</code>, <code>cand_status</code>,
+<code>cand_ici</code></td>
+<td>FEC election year, candidate status, and
+incumbent/challenger/open-seat code</td>
 </tr>
 <tr class="odd">
+<td><code>candidate</code>, <code>fec_raw_name</code></td>
+<td>Cleaned display name and unmodified FEC source name</td>
+</tr>
+<tr class="even">
+<td><code>state</code>, <code>office</code>, <code>year</code>,
+<code>party</code></td>
+<td>Contest state, federal office, election year, and
+<code>D</code>/<code>R</code> party</td>
+</tr>
+<tr class="odd">
+<td><code>source_district</code></td>
+<td>District exactly as supplied by the source FEC record</td>
+</tr>
+<tr class="even">
+<td><code>district</code></td>
+<td>Normalized House district; missing for Senate and for invalid or
+missing House source districts</td>
+</tr>
+<tr class="odd">
+<td><code>geography_status</code></td>
+<td><code>valid_house_district</code>,
+<code>senate_not_applicable</code>, <code>missing_house_district</code>,
+or <code>invalid_house_district</code></td>
+</tr>
+<tr class="even">
 <td><code>universe_source</code></td>
-<td>FEC record for the same year or reviewed ballot override</td>
+<td><code>same_year_fec</code> or <code>ballot_override</code></td>
+</tr>
+<tr class="odd">
+<td><code>on_ballot</code>, <code>general_votes</code></td>
+<td>General-election match and vote total defined above</td>
+</tr>
+</tbody>
+</table></div>
+<p>A valid House district is <code>0</code> or an integer from 1 through
+53. An invalid source value remains visible in
+<code>source_district</code>; the build does not invent a normalized
+federal district.</p>
+<h3 id="url-and-capture-fields">URL and capture fields</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>historical_attempt_record</code></td>
+<td>Whether the candidate-year appears in the prior URL-bearing roster;
+false means the staged evidence has no such record, not that a search
+returned no URL</td>
 </tr>
 <tr class="even">
 <td><code>website_url</code></td>
-<td>URL recorded for the collection attempt</td>
+<td>Historical URL exactly as stored; missing when there is no prior
+record</td>
 </tr>
 <tr class="odd">
-<td><code>url_status</code></td>
-<td><code>valid</code>, <code>valid_manual_override</code>,
-<code>missing_or_invalid</code>, or
-<code>invalid_capture_source</code></td>
+<td><code>normalized_website_url</code></td>
+<td>Accepted URL with lowercase scheme and host, leading
+<code>www</code> label removed, fragment removed, and non-root trailing
+slash removed</td>
 </tr>
 <tr class="even">
+<td><code>website_domain</code></td>
+<td>Normalized host, not an inferred registrable domain</td>
+</tr>
+<tr class="odd">
+<td><code>website_cycle_id</code></td>
+<td>Normalized host plus year; a website-year key, not a person
+identifier</td>
+</tr>
+<tr class="even">
+<td><code>url_discovery_status</code></td>
+<td>Evidence state: <code>legacy_no_url_record</code>,
+<code>legacy_blank_url_record</code>, or
+<code>legacy_url_recorded</code></td>
+</tr>
+<tr class="odd">
+<td><code>url_validation_status</code></td>
+<td><code>not_evaluated_no_url_record</code>,
+<code>missing_or_blank</code>, <code>invalid_or_placeholder</code>,
+<code>valid</code>, or <code>valid_manual_override</code></td>
+</tr>
+<tr class="even">
+<td><code>url_source</code></td>
+<td>Historical URL source when known; <code>legacy_unknown</code> means
+a URL is recorded but its original source was not preserved</td>
+</tr>
+<tr class="odd">
 <td><code>has_url</code></td>
-<td>Whether the current URL cleaner accepts the recorded URL</td>
-</tr>
-<tr class="odd">
-<td><code>captured</code></td>
-<td>Whether the candidate-year appears in the released corpus</td>
+<td>True exactly when <code>url_validation_status</code> is
+<code>valid</code> or <code>valid_manual_override</code></td>
 </tr>
 <tr class="even">
+<td><code>captured</code></td>
+<td>Whether corrected substantive raw pages exist for the
+candidate-year</td>
+</tr>
+<tr class="odd">
 <td><code>capture_status</code></td>
 <td><code>captured</code>, <code>not_captured</code>, or
 <code>invalid_capture_excluded</code></td>
 </tr>
+</tbody>
+</table></div>
+<p><code>invalid_capture_excluded</code> means that a reviewed
+historical capture belongs to the wrong site or contains unrelated
+material. The row remains in the population denominator but is absent
+from the corpus and captured panels.</p>
+<h2
+id="candidate_year_provenance.csv"><code>candidate_year_provenance.csv</code></h2>
+<p>The file has 18,697 rows and 68 columns. It starts with all 29
+universe fields defined above and adds evidence about observed pages,
+selection, adjudication, and the availability of derived measures.</p>
+<h3 id="observed-capture-evidence">Observed capture evidence</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
 <tr class="odd">
-<td><code>on_ballot</code></td>
-<td>Match to a general election ballot</td>
+<td><code>n_observed_snapshot_timestamps</code></td>
+<td>Number of distinct retained Wayback timestamps</td>
 </tr>
 <tr class="even">
-<td><code>general_votes</code></td>
-<td>Votes in the general election; missing off ballot</td>
+<td><code>n_observed_snapshot_days</code></td>
+<td>Number of distinct retained calendar days; several timestamps can
+occur on one day</td>
 </tr>
 <tr class="odd">
-<td><code>stage</code>, <code>data_source</code></td>
-<td>Population labels defined above</td>
+<td><code>first_capture_timestamp</code>,
+<code>last_capture_timestamp</code></td>
+<td>Earliest and latest retained Wayback timestamp</td>
+</tr>
+<tr class="even">
+<td><code>first_capture_day</code>, <code>last_capture_day</code></td>
+<td>Earliest and latest retained calendar day</td>
+</tr>
+<tr class="odd">
+<td><code>capture_span_days</code></td>
+<td>Calendar days between <code>first_capture_day</code> and
+<code>last_capture_day</code></td>
+</tr>
+<tr class="even">
+<td><code>n_raw_page_rows</code></td>
+<td>Number of rows in <code>raw_corpus.parquet</code></td>
+</tr>
+<tr class="odd">
+<td><code>n_distinct_page_urls</code></td>
+<td>Number of distinct normalized observed page URLs</td>
+</tr>
+<tr class="even">
+<td><code>n_distinct_page_texts</code></td>
+<td>Number of distinct SHA-256 hashes of exact raw text strings</td>
+</tr>
+<tr class="odd">
+<td><code>page_text_digest_sha256</code></td>
+<td>SHA-256 digest of the sorted page-text hashes, including duplicate
+page occurrences</td>
+</tr>
+<tr class="even">
+<td><code>n_page_types_observed</code>,
+<code>page_types_observed</code></td>
+<td>Count and semicolon-separated names of observed page types</td>
+</tr>
+<tr class="odd">
+<td><code>n_source_hosts</code>, <code>source_hosts</code></td>
+<td>Count and semicolon-separated normalized hosts observed in archived
+page URLs</td>
+</tr>
+<tr class="even">
+<td><code>max_raw_pages_one_day</code></td>
+<td>Largest raw page count on any retained day</td>
+</tr>
+<tr class="odd">
+<td><code>n_runaway_days</code></td>
+<td>Number of retained days with more than 100 raw pages</td>
+</tr>
+<tr class="even">
+<td><code>share_raw_pages_on_runaway_days</code></td>
+<td>Share of candidate-year raw rows that occur on days with more than
+100 pages; missing when no raw page exists</td>
+</tr>
+<tr class="odd">
+<td><code>n_homepage_raw_page_rows</code></td>
+<td>Number of raw rows classified as <code>homepage</code></td>
+</tr>
+<tr class="even">
+<td><code>n_preelection_raw_page_rows</code></td>
+<td>Number of raw rows on or before the federal Election Day</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<p>Counts are zero for candidate-years without substantive raw pages.
+Their timestamps, dates, span, digest, and runaway share are missing
+where the concept requires observed pages.</p>
+<h3 id="panel-selection-and-adjudication">Panel selection and
+adjudication</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>selected_panel_timestamp</code></td>
+<td>Timestamp selected in <code>panel_candidate_year.csv</code></td>
+</tr>
+<tr class="even">
+<td><code>selected_text_quality</code></td>
+<td><code>usable</code>, <code>thin</code>, or <code>empty</code> for
+the selected extraction</td>
+</tr>
+<tr class="odd">
+<td><code>selected_panel_rule</code></td>
+<td><code>longest_text_snapshot_latest_timestamp_tie</code> for a
+selected row; missing without a selected row</td>
+</tr>
+<tr class="even">
+<td><code>capture_adjudication_status</code></td>
+<td><code>not_reviewed</code>, <code>retained_after_review</code>, or
+<code>excluded_invalid_capture</code></td>
+</tr>
+<tr class="odd">
+<td><code>capture_adjudication_reason</code></td>
+<td>Human-readable reason from the reviewed capture decision; missing
+when not reviewed</td>
+</tr>
+<tr class="even">
+<td><code>capture_date_adjudication_status</code></td>
+<td><code>not_reviewed</code> or
+<code>retained_approved_date_range</code></td>
+</tr>
+<tr class="odd">
+<td><code>capture_date_min_snap_day</code>,
+<code>capture_date_max_snap_day</code></td>
+<td>Inclusive approved day boundaries; missing when no date-range review
+applies</td>
+</tr>
+<tr class="even">
+<td><code>capture_date_adjudication_reason</code></td>
+<td>Human-readable reason for the approved date restriction</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="observability-and-measure-family-status">Observability and
+measure-family status</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>observability_status</code></td>
+<td>Candidate-level evidence state defined below</td>
+</tr>
+<tr class="even">
+<td><code>all_text_measure_status</code></td>
+<td>Availability of all-page ICPSR-compatible measures</td>
+</tr>
+<tr class="odd">
+<td><code>homepage_measure_status</code></td>
+<td>Availability of homepage-only measures</td>
+</tr>
+<tr class="even">
+<td><code>preelection_measure_status</code></td>
+<td>Availability of measures using pages on or before Election Day</td>
+</tr>
+<tr class="odd">
+<td><code>topic_measure_status</code></td>
+<td>Availability of candidate-year topic shares</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>observability_status</code> takes these values:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>captured_usable_text</code></td>
+<td>Raw pages exist and the selected extraction has at least 1,500
+characters</td>
+</tr>
+<tr class="even">
+<td><code>captured_thin_text</code></td>
+<td>Raw pages exist and the selected extraction is under 1,500
+characters but is not classified as empty</td>
+</tr>
+<tr class="odd">
+<td><code>captured_empty_text</code></td>
+<td>Raw pages exist but the selected extraction meets an empty or
+placeholder rule</td>
+</tr>
+<tr class="even">
+<td><code>valid_url_no_capture_unknown_reason</code></td>
+<td>A valid historical URL is recorded, but the released evidence does
+not identify why no substantive page exists</td>
+</tr>
+<tr class="odd">
+<td><code>invalid_or_placeholder_url</code></td>
+<td>No accepted URL supports collection in the historical evidence</td>
+</tr>
+<tr class="even">
+<td><code>legacy_no_url_record</code></td>
+<td>The staged inputs contain no prior URL-roster record; this is not a
+documented failed search</td>
+</tr>
+<tr class="odd">
+<td><code>invalid_capture_excluded</code></td>
+<td>A reviewed non-campaign or unrelated capture was excluded</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each measure-family status is one of:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>observed</code></td>
+<td>A supported nonzero derived value is present</td>
+</tr>
+<tr class="even">
+<td><code>observed_zero</code></td>
+<td>A supported derived value is present and equals zero</td>
+</tr>
+<tr class="odd">
+<td><code>insufficient_clean_text</code></td>
+<td>The requested page scope exists but no text survives the ICPSR
+cleaning requirement</td>
+</tr>
+<tr class="even">
+<td><code>scope_not_observed</code></td>
+<td>No page in the requested homepage or pre-election scope was
+observed</td>
+</tr>
+<tr class="odd">
+<td><code>not_computed</code></td>
+<td>The measure was not computed for that row, including rows without
+substantive captures</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="evidence-bounded-collection-fields">Evidence-bounded collection
+fields</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Staged value and interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>collection_method_version</code></td>
+<td><code>legacy_mixed_unknown</code>: the released pages combine
+historical collection methods that cannot be assigned exactly by
+candidate-year</td>
+</tr>
+<tr class="even">
+<td><code>cdx_availability_status</code></td>
+<td><code>unknown</code>: successful released pages do not reconstruct
+the complete CDX response</td>
+</tr>
+<tr class="odd">
+<td><code>collection_failure_reason</code></td>
+<td><code>unknown</code>: the staged evidence cannot distinguish no
+archive, request failure, or another cause</td>
+</tr>
+<tr class="even">
+<td><code>snapshot_cap_binding_status</code></td>
+<td><code>unknown</code>: the historical inputs do not show whether a
+cap bound for that candidate-year</td>
+</tr>
+<tr class="odd">
+<td><code>provenance_evidence_scope</code></td>
+<td><code>released_successful_pages_and_legacy_roster</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The current crawler uses three-month URL-specific deduplication and a
+temporally stratified 200-snapshot cap. The
+<code>legacy_mixed_unknown</code> value warns users not to assume that
+every released candidate-year was collected under that current
+policy.</p>
+<h2 id="raw_corpus.parquet"><code>raw_corpus.parquet</code></h2>
+<p>The file has 896,487 rows and 33 columns. One row is one extracted
+archived page at one retained timestamp. It is the only data file that
+stores page text.</p>
+<h3 id="identity-and-population-fields">Identity and population
+fields</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>candidate_cycle_id</code>, <code>cand_id</code></td>
+<td>Canonical candidate-year key and FEC identifier</td>
+</tr>
+<tr class="even">
+<td><code>candidate_icpsr</code>, <code>name_key</code></td>
+<td>ICPSR-compatible display and normalized names</td>
+</tr>
+<tr class="odd">
+<td><code>bonica_rid</code></td>
+<td>DIME recipient identifier; missing when unmatched</td>
+</tr>
+<tr class="even">
+<td><code>state</code>, <code>district</code>, <code>district_id</code>,
+<code>office</code>, <code>year</code></td>
+<td>Normalized contest fields; Senate district fields are missing</td>
+</tr>
+<tr class="odd">
+<td><code>party</code></td>
+<td><code>democrat</code> or <code>republican</code></td>
+</tr>
+<tr class="even">
+<td><code>cand_election_yr</code>, <code>cand_status</code>,
+<code>universe_source</code></td>
+<td>FEC and population metadata defined above</td>
+</tr>
+<tr class="odd">
+<td><code>on_ballot</code>, <code>stage</code>,
+<code>data_source</code>, <code>candidate_year_stage</code></td>
+<td>General-election match and compatibility fields defined above</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="page-timestamp-and-text-fields">Page, timestamp, and text
+fields</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>date</code></td>
+<td>Retained Wayback snapshot timestamp</td>
+</tr>
+<tr class="even">
+<td><code>urlkey</code></td>
+<td>Archived page URL or normalized source URL carried by the historical
+corpus</td>
+</tr>
+<tr class="odd">
+<td><code>snap_url</code></td>
+<td>Internet Archive snapshot URL for source inspection</td>
+</tr>
+<tr class="even">
+<td><code>page_type</code></td>
+<td>One of <code>homepage</code>, <code>issues</code>,
+<code>biography</code>, <code>news</code>, <code>endorsements</code>,
+<code>constituent_services</code>, <code>action</code>, or
+<code>other</code></td>
+</tr>
+<tr class="odd">
+<td><code>n_char</code></td>
+<td>Exact Python string length of <code>text_snap_content</code></td>
+</tr>
+<tr class="even">
+<td><code>n_words</code></td>
+<td>Number of whitespace-separated strings in
+<code>text_snap_content</code>; this differs from the ICPSR
+<code>\\w+</code> word tokenizer</td>
+</tr>
+<tr class="odd">
+<td><code>n_tags</code></td>
+<td>Number of <code>#+#</code>-delimited text components after
+preliminary ICPSR character cleaning and before the segment filter</td>
+</tr>
+<tr class="even">
+<td><code>n_clean_tags</code></td>
+<td>Number of those components that pass the ICPSR segment filter</td>
+</tr>
+<tr class="odd">
+<td><code>n_snap</code></td>
+<td>Distinct full Wayback timestamps retained for the candidate-year
+after all release and date adjudications; repeated on every page
+row</td>
+</tr>
+<tr class="even">
+<td><code>text_snap_content</code></td>
+<td>Extracted page text, with <code>#+#</code> separating visible text
+components</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>n_snap</code> counts full timestamps, not calendar days. Use
+<code>n_observed_snapshot_days</code> in the provenance file or
+<code>snap_day</code> in the daily panel for day-level counts.</p>
+<h2
+id="panel_snapshot_day.parquet"><code>panel_snapshot_day.parquet</code></h2>
+<p>The file has 353,798 rows and 84 columns. Its unique key is
+<code>candidate_cycle_id × snap_day × page_scope</code>. It contains
+91,898 <code>all</code> rows, one for every observed candidate-day, and
+261,900 detail rows for page types observed on those days. It does not
+duplicate page text.</p>
+<p><code>page_scope</code> is <code>all</code> or one of the eight page
+types. The <code>all</code> row aggregates every observed page on the
+day. A page-type row aggregates only pages assigned to that type. Absent
+page types do not receive structural rows.</p>
+<h3 id="carried-candidate-fields">Carried candidate fields</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>candidate_cycle_id</code>, <code>cand_id</code>,
+<code>candidate</code>, <code>candidate_icpsr</code>,
+<code>name_key</code></td>
+<td>Candidate-year and display identifiers; <code>candidate</code>
+aliases the available ICPSR display label when the raw corpus lacks a
+separate candidate field</td>
+</tr>
+<tr class="even">
+<td><code>cand_election_yr</code>, <code>cand_status</code>,
+<code>state</code>, <code>district</code>, <code>district_id</code>,
+<code>office</code>, <code>year</code></td>
+<td>FEC and contest metadata</td>
+</tr>
+<tr class="odd">
+<td><code>party</code></td>
+<td><code>democrat</code> or <code>republican</code></td>
+</tr>
+<tr class="even">
+<td><code>universe_source</code>, <code>on_ballot</code>,
+<code>stage</code>, <code>data_source</code>,
+<code>candidate_year_stage</code></td>
+<td>Population and general-election fields defined above</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="timing-fields">Timing fields</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>snap_day</code></td>
+<td>Calendar day formed from the first eight digits of the raw Wayback
+timestamp</td>
+</tr>
+<tr class="even">
+<td><code>page_scope</code></td>
+<td><code>all</code> or an observed page type</td>
+</tr>
+<tr class="odd">
+<td><code>first_capture_timestamp</code>,
+<code>last_capture_timestamp</code></td>
+<td>Earliest and latest timestamp contributing to the day and scope</td>
+</tr>
+<tr class="even">
+<td><code>n_capture_timestamps</code></td>
+<td>Distinct full timestamps contributing to the day and scope</td>
+</tr>
+<tr class="odd">
+<td><code>election_day</code></td>
+<td>Federal general Election Day in <code>YYYYMMDD</code> form</td>
+</tr>
+<tr class="even">
+<td><code>days_to_election</code></td>
+<td><code>election_day - snap_day</code> in calendar days: positive
+before, zero on, and negative after the election</td>
+</tr>
+<tr class="odd">
+<td><code>pre_election</code></td>
+<td>True on or before Election Day</td>
+</tr>
+<tr class="even">
+<td><code>post_election</code></td>
+<td>True after Election Day</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="coverage-url-and-digest-fields">Coverage, URL, and digest
+fields</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>n_pages_observed</code></td>
+<td>Raw page rows in this day and scope</td>
+</tr>
+<tr class="even">
+<td><code>n_pages_all_scopes</code></td>
+<td>Total raw page rows across all page types that day; repeated on
+detail rows</td>
+</tr>
+<tr class="odd">
+<td><code>n_clean_valid_pages</code></td>
+<td>Pages in the scope with positive character count after ICPSR
+cleaning</td>
+</tr>
+<tr class="even">
+<td><code>n_distinct_urls</code></td>
+<td>Distinct unwrapped page URLs in the scope, falling back to
+<code>urlkey</code></td>
+</tr>
+<tr class="odd">
+<td><code>n_distinct_page_hashes</code></td>
+<td>Distinct SHA-256 hashes of exact raw text strings</td>
+</tr>
+<tr class="even">
+<td><code>n_page_types</code></td>
+<td>Number of page types represented in the scope</td>
+</tr>
+<tr class="odd">
+<td><code>page_types_present</code></td>
+<td>Ordered list of page types represented in the scope</td>
+</tr>
+<tr class="even">
+<td><code>source_hosts</code></td>
+<td>Sorted list of hosts extracted from archived page URLs, falling back
+to <code>urlkey</code></td>
+</tr>
+<tr class="odd">
+<td><code>page_hashes_sha256</code></td>
+<td>Sorted list containing one exact-text SHA-256 hash per raw page row;
+duplicate hashes are retained</td>
+</tr>
+<tr class="even">
+<td><code>day_digest_sha256</code></td>
+<td>SHA-256 digest of sorted row fingerprints built from timestamp, page
+type, page URL, <code>urlkey</code>, exact-text hash, and raw character
+and word counts</td>
+</tr>
+<tr class="odd">
+<td><code>runaway_day</code></td>
+<td>True when the all-scope day contains more than 100 raw page rows;
+the same value is repeated on detail rows</td>
+</tr>
+</tbody>
+</table></div>
+<p>The digest is invariant to input-row order. It supports change
+detection but does not replace the source URL or archived text as
+provenance.</p>
+<h3 id="text-totals-daily-means-and-statuses">Text totals, daily means,
+and statuses</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>raw_n_char_total</code>, <code>raw_n_words_total</code></td>
+<td>Sums of the raw page character and whitespace-word counts in the
+scope</td>
+</tr>
+<tr class="even">
+<td><code>clean_n_char_total</code>,
+<code>clean_n_words_total</code></td>
+<td>Sums of cleaned ICPSR character and <code>\\w+</code> word
+counts</td>
+</tr>
+<tr class="odd">
+<td><code>clean_n_tags_total</code>,
+<code>clean_n_clean_tags_total</code></td>
+<td>Sums of component counts before and after the ICPSR segment
+filter</td>
+</tr>
+<tr class="even">
+<td><code>icpsr_n_char</code>, <code>icpsr_n_words</code></td>
+<td>Mean cleaned page character and word counts among clean-valid pages
+in the day and scope</td>
+</tr>
+<tr class="odd">
+<td><code>icpsr_n_tags</code>, <code>icpsr_n_clean_tags</code></td>
+<td>Mean component counts among clean-valid pages</td>
+</tr>
+<tr class="even">
+<td><code>icpsr_ttr_approx</code>, <code>icpsr_mattr_approx</code>,
+<code>icpsr_entropy_approx</code></td>
+<td>Mean page-level lexical diversity and entropy measures among
+clean-valid pages</td>
+</tr>
+<tr class="odd">
+<td><code>measure_status</code></td>
+<td><code>observed</code> when at least one page survives cleaning;
+otherwise <code>insufficient_clean_text</code></td>
+</tr>
+<tr class="even">
+<td><code>topic_status</code></td>
+<td><code>observed</code>, <code>insufficient_clean_text</code>, or
+<code>not_computed</code></td>
+</tr>
+<tr class="odd">
+<td><code>day_topic_&lt;topic&gt;</code></td>
+<td>One of 31 daily topic probabilities; supported rows sum to one</td>
+</tr>
+</tbody>
+</table></div>
+<p>The daily ICPSR columns are page means within one day and scope.
+Averaging the <code>all</code> rows across days reproduces the
+candidate-year two-level aggregation for the corresponding non-topic
+measures, subject to ordinary floating-point precision.</p>
+<p>Daily topics use a different operation. The builder orders and joins
+all clean-valid page text within the day and scope, then scores that
+document once. The <code>all</code> document is built directly from all
+pages, not from page-type topic probabilities. Daily topic probabilities
+should not be averaged to reconstruct <code>icpsr_topic_*</code>.</p>
+<h2
+id="panel_candidate_year.csv"><code>panel_candidate_year.csv</code></h2>
+<p>The file has 9,074 rows and 26 columns. One row is one captured
+candidate-year at one selected full timestamp. <code>party</code> uses
+<code>D</code> and <code>R</code>.</p>
+<p>It carries <code>candidate</code>, <code>state</code>,
+<code>district</code>, <code>office</code>, <code>year</code>,
+<code>party</code>, <code>source_cand_id</code>, <code>cand_id</code>,
+<code>candidate_cycle_id</code>, <code>cand_election_yr</code>,
+<code>cand_status</code>, <code>universe_source</code>,
+<code>on_ballot</code>, <code>stage</code>, <code>data_source</code>,
+and <code>candidate_year_stage</code> as defined above. Its remaining
+fields are:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sel_date</code></td>
+<td>Retained full timestamp whose nonempty pages have the largest total
+<code>n_char</code>; the later timestamp wins an exact tie</td>
+</tr>
+<tr class="even">
+<td><code>n_snapshots_available</code></td>
+<td>Distinct retained full timestamps containing at least one nonempty
+page after adjudication</td>
+</tr>
+<tr class="odd">
+<td><code>n_pages</code></td>
+<td>Nonempty raw page rows at <code>sel_date</code></td>
+</tr>
+<tr class="even">
+<td><code>page_types</code></td>
+<td>Semicolon-separated page types represented at
+<code>sel_date</code></td>
+</tr>
+<tr class="odd">
+<td><code>urlkey</code></td>
+<td>URL key from the first selected page in the fixed concatenation
+order</td>
+</tr>
+<tr class="even">
+<td><code>text</code></td>
+<td>Selected page texts joined with <code>#+#</code>; pages are ordered
+by page type and then decreasing page length</td>
+</tr>
+<tr class="odd">
+<td><code>n_char</code></td>
+<td>Sum of selected page <code>n_char</code> values; inserted separators
+are not counted</td>
+</tr>
+<tr class="even">
+<td><code>n_words</code></td>
+<td>Sum of selected raw whitespace-word counts</td>
+</tr>
+<tr class="odd">
+<td><code>text_quality</code></td>
+<td><code>usable</code>, <code>thin</code>, or <code>empty</code> under
+the exact rule below</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>text_quality</code> measures extraction length and placeholder
+content. It does not validate candidate identity. The rule is:</p>
+<ol type="1">
+<li><code>empty</code> if <code>n_char &lt; 100</code>;</li>
+<li><code>empty</code> if <code>n_char &lt; 1,500</code> and the first
+2,000 characters contain a case-insensitive placeholder or error
+marker;</li>
+<li><code>thin</code> if <code>n_char &lt; 1,500</code> and neither
+empty rule applies; and</li>
+<li><code>usable</code> otherwise.</li>
+</ol>
+<p>The placeholder and error markers are: <code>loading</code>,
+<code>coming soon</code>, <code>under construction</code>,
+<code>site is being built</code>, <code>site is being updated</code>,
+<code>check back</code>, <code>domain for sale</code>,
+<code>domain is for sale</code>, <code>buy this domain</code>,
+<code>godaddy</code>, <code>namecheap</code>, <code>parked</code>,
+<code>enable javascript</code>, <code>requires javascript</code>,
+<code>page not found</code>, <code>404</code>,
+<code>403 forbidden</code>, <code>account suspended</code>, and
+<code>website coming</code>.</p>
+<h2 id="icpsr-text-cleaning-and-two-level-aggregation">ICPSR text
+cleaning and two-level aggregation</h2>
+<p>The ICPSR-compatible candidate and daily measures use the same
+implemented page-level cleaning rule:</p>
+<ol type="1">
+<li>remove URL-like strings;</li>
+<li>replace <code>&amp;amp;</code> with <code>and</code> and normalize
+two stored apostrophe encodings;</li>
+<li>retain the implemented ASCII letter, punctuation, and
+<code>#+#</code> separator set, dropping digits and other
+characters;</li>
+<li>split the result at <code>#+#</code>; and</li>
+<li>retain a segment only if it has at least 10 <code>\\w+</code>
+tokens, contains at least one sentence-ending <code>?</code>,
+<code>!</code>, or <code>.</code>, and contains at least one uppercase
+letter.</li>
+</ol>
+<p>The builder joins retained segments with spaces and collapses
+repeated whitespace. A page is clean-valid when the resulting cleaned
+string has at least one character.</p>
+<p>For the non-topic candidate-year measures, the estimator is:</p>
+<ol type="1">
+<li>compute the measure on each clean-valid page;</li>
+<li>average pages within <code>candidate_cycle_id × snap_day</code>;
+and</li>
+<li>average the daily means within <code>candidate_cycle_id</code>.</li>
+</ol>
+<p>This gives every observed day equal weight regardless of how many
+pages the crawler produced that day. The homepage and pre-election
+families repeat the same calculation after restricting pages. Election
+Day belongs to the pre-election family.</p>
+<p><code>icpsr_n_char</code> is cleaned string length.
+<code>icpsr_n_words</code> uses lowercase <code>\\w+</code> tokens.
+<code>icpsr_ttr_approx</code> is the type-token ratio from the
+replicated lexical tokenizer. <code>icpsr_mattr_approx</code> is
+moving-average type-token ratio with a 200-token window and falls back
+to TTR for pages with 200 or fewer tokens.
+<code>icpsr_entropy_approx</code> is the token-frequency-weighted mean
+of Google Books per-word entropy among tokens with entropy data.</p>
+<h2 id="frozen-topic-classifier">Frozen topic classifier</h2>
+<p>Both topic products use the same locally stored, frozen classifier
+inputs:</p>
+<ul>
+<li>U.S. Manifesto Project version <code>2021-1</code>, core release
+<code>MPDS2021a</code>;</li>
+<li>the frozen 31-class consolidated topic mapping;</li>
+<li>a TF-IDF vectorizer followed by an RBF support vector classifier
+with <code>C = 20</code>, probability estimates enabled, and random seed
+<code>2163</code>; and</li>
+<li>the replicated lowercasing, punctuation removal, English stopword
+removal, and Snowball stemming applied before prediction.</li>
+</ul>
+<p>The classifier was trained locally on Manifesto quasi-sentences. No
+released topic value depends on a commercial language-model API. Topic
+values are probabilities that sum to one when supported. They measure
+textual emphasis, not policy position.</p>
+<p>The candidate-year and daily document rules differ.
+<code>icpsr_topic_*</code> scores one document made by joining every
+cleaned page in a candidate-year; the <code>_home</code> family scores
+one joined homepage document. <code>day_topic_*</code> scores one
+document per day and scope. Neither topic family uses the page-then-day
+mean applied to the non-topic measures.</p>
+<h2 id="panel_icpsr_compat.csv"><code>panel_icpsr_compat.csv</code></h2>
+<p>The file has 9,074 rows and 114 columns. One row is one captured
+candidate-year. <code>party</code> uses <code>democrat</code> and
+<code>republican</code>; <code>icpsr_compatible</code> is identical to
+<code>on_ballot</code>.</p>
+<h3 id="identity-and-population-fields-1">Identity and population
+fields</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>candidate_icpsr</code>, <code>name_key</code>,
+<code>state</code>, <code>district_id</code>, <code>office</code>,
+<code>year</code>, <code>party</code></td>
+<td>ICPSR-compatible display, contest, and full-label party fields</td>
+</tr>
+<tr class="even">
+<td><code>source_cand_id</code>, <code>cand_id</code>,
+<code>candidate_cycle_id</code></td>
+<td>Source and canonical FEC identifiers and candidate-year key</td>
+</tr>
+<tr class="odd">
+<td><code>cand_election_yr</code>, <code>cand_status</code>,
+<code>universe_source</code></td>
+<td>FEC and population metadata</td>
+</tr>
+<tr class="even">
+<td><code>on_ballot</code>, <code>stage</code>,
+<code>data_source</code>, <code>candidate_year_stage</code></td>
+<td>General-election and compatibility fields</td>
+</tr>
+<tr class="odd">
+<td><code>general_votes</code></td>
+<td>Official general-election votes; missing off ballot</td>
+</tr>
+<tr class="even">
+<td><code>icpsr_compatible</code></td>
+<td>Same boolean as <code>on_ballot</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="derived-measure-families">Derived measure families</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field or pattern</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>icpsr_n_char*</code>, <code>icpsr_n_words*</code></td>
+<td>Two-level means of cleaned page character and word counts</td>
+</tr>
+<tr class="even">
+<td><code>icpsr_n_tags*</code>, <code>icpsr_n_clean_tags*</code></td>
+<td>Two-level means of component counts before and after the segment
+filter</td>
+</tr>
+<tr class="odd">
+<td><code>icpsr_ttr_approx*</code>, <code>icpsr_mattr_approx*</code>,
+<code>icpsr_entropy_approx*</code></td>
+<td>Two-level means of the approximate lexical measures defined
+above</td>
+</tr>
+<tr class="even">
+<td><code>icpsr_n_valid_snap*</code></td>
+<td>Distinct input days containing a raw-nonempty page in the stated
+scope</td>
+</tr>
+<tr class="odd">
+<td><code>icpsr_n_valid_pages*</code></td>
+<td>Input raw page count after the raw-nonempty gate in the stated
+scope</td>
+</tr>
+<tr class="even">
+<td>fields ending <code>_home</code></td>
+<td>Homepage-only version of the base field</td>
+</tr>
+<tr class="odd">
+<td>fields ending <code>_preelec</code></td>
+<td>Version using pages captured on or before Election Day</td>
+</tr>
+<tr class="even">
+<td><code>icpsr_first_snap_day</code>,
+<code>icpsr_last_snap_day</code></td>
+<td>First and last input day after the raw-nonempty page gate</td>
+</tr>
+<tr class="odd">
+<td><code>icpsr_snap_span_days</code></td>
+<td>Calendar days between first and last input day</td>
+</tr>
+<tr class="even">
+<td><code>icpsr_max_pages_1day</code></td>
+<td>Largest raw-nonempty page count on one candidate-day</td>
+</tr>
+<tr class="odd">
+<td><code>icpsr_share_pages_runaway</code></td>
+<td>Share of candidate raw-nonempty pages occurring on days with more
+than 100 pages</td>
+</tr>
+<tr class="even">
+<td><code>icpsr_runaway_flag</code></td>
+<td>True when <code>icpsr_max_pages_1day &gt; 100</code></td>
+</tr>
+<tr class="odd">
+<td><code>icpsr_topic_&lt;topic&gt;</code></td>
+<td>Probability from one cleaned all-page candidate-year document</td>
+</tr>
+<tr class="even">
+<td><code>icpsr_topic_&lt;topic&gt;_home</code></td>
+<td>Probability from one cleaned homepage-only candidate-year
+document</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fields named <code>n_valid_snap</code> and
+<code>n_valid_pages</code> preserve the established output names.
+Operationally, their gate is positive raw page length before the ICPSR
+cleaner; a page can enter those counts and still contribute no derived
+measure if no text survives cleaning. Use the provenance family statuses
+or daily <code>n_clean_valid_pages</code> when that distinction
+matters.</p>
+<p>The 31 topic names are:</p>
+<p><code>Agriculture and Farmers</code>, <code>Centralisation</code>,
+<code>Civic Mindedness</code>, <code>Constitutionalism</code>,
+<code>Culture</code>, <code>Democracy</code>,
+<code>Economic Planning</code>, <code>Education</code>,
+<code>Equality</code>, <code>Foreign Special Relationships</code>,
+<code>Free Market Economy</code>, <code>Freedom and Human Rights</code>,
+<code>Governmental and Administrative Efficiency</code>,
+<code>Incentives</code>, <code>Internationalism</code>,
+<code>Labour Groups</code>, <code>Law and Order</code>,
+<code>Market Regulation</code>, <code>Military</code>,
+<code>Multiculturalism</code>, <code>National Way of Life</code>,
+<code>Other</code>, <code>Peace</code>,
+<code>Political Authority</code>, <code>Political Corruption</code>,
+<code>Protectionism</code>, <code>Social Groups</code>,
+<code>Sustainability</code>, <code>Technology and Infrastructure</code>,
+<code>Traditional Morality</code>, and <code>Welfare State</code>.</p>
+<h2
+id="candidate_crosswalk.csv"><code>candidate_crosswalk.csv</code></h2>
+<p>The file has 9,074 rows and 36 columns. One row is one captured
+candidate-year. It carries the shared candidate, contest, ballot, stage,
+source, and canonical identifier fields. <code>party</code> uses
+<code>D</code> and <code>R</code>; <code>party_full</code> supplies
+<code>democrat</code> or <code>republican</code>.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>candidate</code>, <code>candidate_icpsr</code>,
+<code>name_key</code></td>
+<td>FEC-derived display name, ICPSR-compatible display name, and
+normalized compatibility name</td>
+</tr>
+<tr class="even">
+<td><code>state</code>, <code>district</code>, <code>district_i</code>,
+<code>district_id</code>, <code>office</code>, <code>year</code></td>
+<td>Contest fields and numeric/string district variants used in
+matching</td>
+</tr>
+<tr class="odd">
+<td><code>party</code>, <code>party_full</code></td>
+<td>Short and full party labels</td>
+</tr>
+<tr class="even">
+<td><code>cand_id</code>, <code>source_cand_id</code>,
+<code>candidate_cycle_id</code></td>
+<td>Canonical/source FEC identifiers and candidate-year key</td>
+</tr>
+<tr class="odd">
+<td><code>fec_raw_name</code>, <code>cand_election_yr</code>,
+<code>cand_status</code>, <code>cand_ici</code></td>
+<td>Original FEC name and FEC metadata</td>
+</tr>
+<tr class="even">
+<td><code>universe_source</code></td>
+<td><code>same_year_fec</code> or <code>ballot_override</code></td>
+</tr>
+<tr class="odd">
+<td><code>on_ballot</code>, <code>general_votes</code>,
+<code>stage</code>, <code>data_source</code>,
+<code>candidate_year_stage</code></td>
+<td>General-election and compatibility fields defined above</td>
+</tr>
+<tr class="even">
+<td><code>bonica_rid</code></td>
+<td>DIME recipient identifier</td>
+</tr>
+<tr class="odd">
+<td><code>ICPSR</code>, <code>NID</code></td>
+<td>DIME/ICPSR identity fields; missing when unmatched</td>
+</tr>
+<tr class="even">
+<td><code>cfscore</code>, <code>cfscore_dyn</code></td>
+<td>Static and election-cycle DIME campaign-finance scores</td>
+</tr>
+<tr class="odd">
+<td><code>dwnom1</code>, <code>dwnom2</code></td>
+<td>DW-NOMINATE dimensions linked through DIME; missing when
+unavailable</td>
+</tr>
+<tr class="even">
+<td><code>seat</code>, <code>dime_district</code>,
+<code>dime_ico</code></td>
+<td>DIME seat, district, and incumbency fields</td>
+</tr>
+<tr class="odd">
+<td><code>lname</code>, <code>fname</code></td>
+<td>DIME normalized surname and given-name components</td>
+</tr>
+</tbody>
+</table></div>
+<p>External identity and score fields are missing when no reviewed or
+source crosswalk supports the match.</p>
+<h2 id="rows">2026 rows</h2>
+<p>The sections above describe the rows for 2002 through 2024. The 2026
+rows have the same fields. This section gives the fields that only the
+2026 rows fill, and the fields that have a different meaning in 2026.
+The README section “2026 collection” describes the collection.</p>
+<h3 id="raw_corpus.parquet-new-fields"><code>raw_corpus.parquet</code>:
+new fields</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>capture_source</code></td>
+<td><code>wayback</code> for an Internet Archive copy; <code>live</code>
+for a copy that the project made from the campaign server. All rows
+before 2026 are <code>wayback</code></td>
+</tr>
+<tr class="even">
+<td><code>snapshot_id</code></td>
+<td>One copy of one website (one crawl). Missing before 2026, where
+<code>date</code> identifies the copy</td>
+</tr>
+<tr class="odd">
+<td><code>page_id</code></td>
+<td>One page of one copy; <code>event_pairs_2026.csv</code> refers to
+it. Missing before 2026</td>
+</tr>
+<tr class="even">
+<td><code>page_type_context</code></td>
+<td>2026 only. Page type that the link to the page implies:
+<code>homepage</code>, <code>issues</code>, <code>biography</code>,
+<code>news</code>, or <code>endorsements</code>. <code>page_type</code>
+uses the URL only</td>
+</tr>
+<tr class="odd">
+<td><code>extraction_route</code></td>
+<td>2026 only. Route of the page in the extracted-variable files:
+<code>issues</code>, <code>biography</code>, <code>endorsements</code>,
+or missing (page not read)</td>
+</tr>
+</tbody>
+</table></div>
+<h3
+id="raw_corpus.parquet-fields-with-a-different-meaning-in-2026"><code>raw_corpus.parquet</code>:
+fields with a different meaning in 2026</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>2026 definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>date</code></td>
+<td>Time of the page copy (UTC, <code>YYYYMMDDhhmmss</code>). Pages of
+one <code>snapshot_id</code> have different times</td>
+</tr>
+<tr class="even">
+<td><code>snap_url</code></td>
+<td>Internet Archive URL for a <code>wayback</code> row; missing for a
+<code>live</code> row</td>
+</tr>
+<tr class="odd">
+<td><code>urlkey</code></td>
+<td>URL of the page</td>
+</tr>
+<tr class="even">
+<td><code>n_snap</code></td>
+<td>Number of distinct <code>snapshot_id</code> values of the
+candidate</td>
+</tr>
+<tr class="odd">
+<td><code>on_ballot</code></td>
+<td>Candidate is in the general-election candidate list of the English
+Wikipedia state page (<code>on_ballot_2026_sources.csv</code>)</td>
+</tr>
+<tr class="even">
+<td><code>data_source</code></td>
+<td><code>general_2026_collection</code> if <code>on_ballot</code>, else
+<code>election_year_2026_collection</code></td>
+</tr>
+<tr class="odd">
+<td><code>bonica_rid</code></td>
+<td>Carried from an earlier year of the same <code>cand_id</code>;
+missing for a new candidate</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>general_votes</code> is missing for 2026 in each file.</p>
+<p><code>panel_snapshot_day.parquet</code> has no
+<code>capture_source</code> or <code>snapshot_id</code>. A 2026
+candidate-day can hold more than one copy, and 223 candidate-days (UTC)
+hold live and archived pages.</p>
+<h3
+id="panel_candidate_year.csv-1"><code>panel_candidate_year.csv</code></h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sel_snapshot_id</code></td>
+<td>2026 only. <code>snapshot_id</code> of the selected copy (the copy
+with the most text). <code>sel_date</code> is the earliest page time of
+that copy</td>
+</tr>
+</tbody>
+</table></div>
+<h3
+id="candidate_year_universe.csv-and-candidate_year_provenance.csv"><code>candidate_year_universe.csv</code>
+and <code>candidate_year_provenance.csv</code></h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>2026 values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>capture_status</code></td>
+<td>Adds <code>captured_under_other_fec_id</code>: the person has two
+FEC IDs in 2026, and the text is under the other ID</td>
+</tr>
+<tr class="even">
+<td><code>url_discovery_status</code></td>
+<td><code>url_recorded</code>, <code>search_found_no_url</code> (the
+project searched and found no website), or <code>not_searched</code>
+(the five reviewed additions)</td>
+</tr>
+<tr class="odd">
+<td><code>url_source</code></td>
+<td><code>openfec</code>, <code>wikidata</code>, or
+<code>historical_fec_id_lead</code> (URL of the same FEC ID in an
+earlier year); empty if no URL</td>
+</tr>
+<tr class="even">
+<td><code>n_observed_snapshot_timestamps</code></td>
+<td>Number of distinct page times. Use <code>snapshot_id</code> in
+<code>raw_corpus.parquet</code> to count copies</td>
+</tr>
+<tr class="odd">
+<td><code>observability_status</code></td>
+<td>Adds <code>no_url_found</code>,
+<code>valid_url_no_usable_capture</code>, and
+<code>captured_under_other_fec_id</code></td>
+</tr>
+<tr class="even">
+<td><code>collection_failure_reason</code></td>
+<td>For <code>valid_url_no_usable_capture</code>: most frequent result
+of the homepage copies. <code>identity_unresolved</code> (text does not
+name the candidate), <code>blocked</code> (the server refused automatic
+requests), <code>request_error</code>, <code>http_error</code>,
+<code>no_content</code>; <code>gambling_spam</code> or
+<code>not_campaign_host</code> if the release omits each page of the
+candidate. Else <code>not_applicable</code></td>
+</tr>
+<tr class="odd">
+<td><code>collection_method_version</code></td>
+<td><code>collection_2026_live_and_wayback</code></td>
+</tr>
+<tr class="even">
+<td><code>provenance_evidence_scope</code></td>
+<td><code>released_usable_pages_and_2026_collection_roster</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="event_pairs_2026.csv"><code>event_pairs_2026.csv</code></h2>
+<p>One row for each 2026 candidate of the FEC roster (3,651 candidates)
+and election event of the candidate’s state and office (primary, runoff,
+convention, special election, general election). The five reviewed
+additions to the population have no rows. Key: <code>cand_id</code>,
+<code>event_id</code>. The file names the nearest complete website copy
+within 30 days before the event (<code>pre_*</code>) and after it
+(<code>post_*</code>). Election day is excluded in each time zone of the
+jurisdiction.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>cand_id</code>, <code>candidate_cycle_id</code></td>
+<td>Keys to the other files</td>
+</tr>
+<tr class="even">
+<td><code>event_id</code>, <code>event_date</code>,
+<code>event_type</code>, <code>event_round</code>,
+<code>event_status</code></td>
+<td>The event. <code>event_round</code> values with the prefix
+<code>replacement_</code> are events for a seat whose first nomination
+was vacated. <code>event_status</code> is the value of the election
+calendar when the project recorded the event: <code>held</code>,
+<code>scheduled</code>, or <code>conditional</code> (a runoff that
+occurs only if required). The project did not update it; a
+<code>scheduled</code> event with an <code>event_date</code> before
+November 5, 2026 took place. The file does not show if a
+<code>conditional</code> runoff took place</td>
+</tr>
+<tr class="odd">
+<td><code>event_source_url</code>,
+<code>event_verified_source_url</code>,
+<code>event_verification_status</code></td>
+<td>Source of the event date, and whether a state, local, or party
+source confirms the FEC date</td>
+</tr>
+<tr class="even">
+<td><code>participation_status</code>,
+<code>participation_source_url</code></td>
+<td><code>confirmed</code> if a source shows that the candidate took
+part in the event; else <code>unknown</code>. Only 8 rows are
+<code>confirmed</code>. A row therefore means that the event applies to
+the candidate’s state, office, and party, not that the candidate was on
+that ballot</td>
+</tr>
+<tr class="odd">
+<td><code>coverage_status</code></td>
+<td><code>paired</code>, <code>pre_only</code>, <code>post_only</code>,
+or <code>uncovered</code></td>
+</tr>
+<tr class="even">
+<td><code>pre_available</code>, <code>post_available</code></td>
+<td>A copy exists on that side</td>
+</tr>
+<tr class="odd">
+<td><code>pre_missing_reason</code>,
+<code>post_missing_reason</code></td>
+<td>Why no copy exists: <code>missing_website</code>,
+<code>failed_requests</code>, <code>no_eligible_capture</code>,
+<code>identity_unresolved</code>, <code>unusable_content</code>,
+<code>missing_archives</code>, <code>timestamp_mismatch</code>,
+<code>incomplete_snapshot</code>, <code>subpage_only</code> (the copies
+on that side have no homepage),
+<code>captured_under_other_fec_id</code></td>
+</tr>
+<tr class="even">
+<td><code>pre_snapshot_id</code>, <code>post_snapshot_id</code></td>
+<td><code>snapshot_id</code> of the copy in
+<code>raw_corpus.parquet</code></td>
+</tr>
+<tr class="odd">
+<td><code>pre_homepage_page_id</code>,
+<code>post_homepage_page_id</code></td>
+<td><code>page_id</code> of the homepage of the copy</td>
+</tr>
+<tr class="even">
+<td><code>pre_page_ids</code>, <code>post_page_ids</code></td>
+<td>JSON list of the <code>page_id</code> values of the copy</td>
+</tr>
+<tr class="odd">
+<td><code>pre_n_pages</code>, <code>post_n_pages</code></td>
+<td>Length of that list</td>
+</tr>
+<tr class="even">
+<td><code>pre_captured_at</code>, <code>post_captured_at</code></td>
+<td>Time of the homepage copy (UTC)</td>
+</tr>
+<tr class="odd">
+<td><code>pre_distance_days</code>, <code>post_distance_days</code></td>
+<td>Local calendar days between the copy and the event</td>
+</tr>
+<tr class="even">
+<td><code>pre_source</code>, <code>post_source</code></td>
+<td><code>live</code> or <code>wayback</code></td>
+</tr>
+<tr class="odd">
+<td><code>mixed_source_pair</code></td>
+<td>The two sides have different sources</td>
+</tr>
+<tr class="even">
+<td><code>pair_homepage_span_days</code></td>
+<td>Days between the two homepage copies</td>
+</tr>
+</tbody>
+</table></div>
+<p>The remaining fields (<code>*_local_date_min</code>,
+<code>*_local_date_max</code>, <code>*_page_types</code>,
+<code>*_page_sources</code>, <code>*_page_time_min</code>,
+<code>*_page_time_max</code>, <code>*_page_span_hours</code>,
+<code>*_snapshot_complete</code>, <code>timezones</code>,
+<code>date_policy</code>, <code>homepage_required</code>,
+<code>comparison_eligible</code>, and the candidate fields) describe the
+copy and the selection rule. <code>*_page_types</code> lists the
+<code>page_type_context</code> values of the pages, not
+<code>page_type</code>. <code>*_local_date_min</code> and
+<code>*_local_date_max</code> refer to the homepage.
+<code>*_page_time_min</code>, <code>*_page_time_max</code>, and
+<code>*_page_span_hours</code> refer to all pages of the copy; the pages
+of an archived copy can be days apart.</p>
+<h2
+id="on_ballot_2026_sources.csv"><code>on_ballot_2026_sources.csv</code></h2>
+<p>One row for each English Wikipedia page that supplies the 2026
+general-election candidate lists (92 pages).</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>state</code>, <code>office</code></td>
+<td>State and office of the page</td>
+</tr>
+<tr class="even">
+<td><code>page_title</code></td>
+<td>Title of the page</td>
+</tr>
+<tr class="odd">
+<td><code>revision_id</code>, <code>revision_time</code></td>
+<td>Revision that the project read, and its time (UTC)</td>
+</tr>
+<tr class="even">
+<td><code>url</code></td>
+<td>Permanent address of that revision</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="further-notes">Further notes</h2>
+<p>These notes give the details behind the summary in the README.</p>
+<h3 id="population">Population</h3>
+<p>The population starts from Federal Election Commission (FEC)
+candidate files, not from successful URL or Wayback records. It
+includes:</p>
+<ol type="1">
+<li>Democratic, Republican, and Minnesota Democratic-Farmer-Labor
+records whose FEC candidate election year equals the file year;</li>
+<li>House records in 2018, 2020, 2022, 2024, and 2026;</li>
+<li>Senate records in even years from 2002 through 2026, limited to
+states that held a Senate general election that year; and</li>
+<li>reviewed general-election candidates whose canonical FEC identity is
+absent from the same-year FEC population.</li>
+</ol>
+<p>FEC candidate status is metadata, not a population filter. Two
+reviewed FEC records for Tennessee state legislative campaigns are
+excluded because they are not federal House candidacies. A House
+district of <code>0</code> denotes an at-large or territorial seat;
+Senate district is missing by definition. The universe retains an
+invalid or missing source district as <code>source_district</code>, sets
+the normalized <code>district</code> to missing, and explains the case
+in <code>geography_status</code>.</p>
+<p>Use <code>candidate_cycle_id</code> as the candidate-year key. It
+combines the canonical FEC candidate ID and election year. It is not a
+stable person identifier: the same person can have a different key in
+another year or office. The <code>website_cycle_id</code> field combines
+a normalized website host and year. It is a website-year key, not a
+person key.</p>
+<p>For 2002 through 2024, <code>on_ballot</code> identifies candidates
+matched to official Democratic or Republican general-election returns.
+In the captured text, coded panel, and crosswalk files, these rows have
+<code>stage = 2</code> and <code>data_source = general_wayback</code>;
+other captured rows have missing <code>stage</code> and
+<code>data_source = election_year_wayback</code>. Use
+<code>on_ballot</code>, not FEC candidate status, to select the
+general-election sample. The universe, roster, and provenance files
+expose <code>on_ballot</code> directly and do not duplicate
+<code>stage</code> or <code>data_source</code>.</p>
+<p>Version 5.0 corrects this flag for 2002 through 2024. It adds 106
+candidates whom the earlier match did not find: 60 through a corrected
+match (most at-large House seats, and the Minnesota and North Dakota
+party labels in the returns), and 46 whose name in the returns differs
+from the FEC name (a married name, a double family name, or the name
+order). It removes the flag from 7 candidates who had the votes of a
+namesake, and from 45 further FEC IDs where one returns row had flagged
+two or three IDs; the flag stays with one ID. For 49 major-party
+candidates in the returns of 2018 through 2024, no candidate has the
+flag: 48 have no row in the population, and one name fits two rows. The
+population also has no candidate for the Connecticut Senate election of
+2022. The returns do not cover the territorial delegates (the District
+of Columbia in part), so most of these contests have no flagged
+candidate before 2026. A contest can have more than one flagged
+candidate of one party (Louisiana, California and Washington top-two
+contests, Alaska).</p>
+<p>For 2026, official returns are not yet published.
+<code>on_ballot</code> comes from the general-election candidate lists
+of the English Wikipedia state pages;
+<code>on_ballot_2026_sources.csv</code> lists each page and its
+revision. Treat the 2026 flag as provisional. <code>general_votes</code>
+is missing for 2026, and <code>data_source</code> is
+<code>general_2026_collection</code> or
+<code>election_year_2026_collection</code>. A later version replaces
+this source with official returns. Five 2026 general-election candidates
+whose FEC record is outside the population rule enter as reviewed
+additions. Seventeen persons have two FEC IDs in 2026; the text is under
+one ID, and the other ID has
+<code>capture_status = captured_under_other_fec_id</code>. The rule
+requires the same name, state, office, party, and website; two more
+persons with one website were joined after review. Another person who
+has IDs for two states or two offices, or two spellings of the name, can
+keep text under each ID.</p>
+<h3 id="what-was-observed">What was observed</h3>
+<p>The full population contains 18,697 candidate-years. The corpus
+contains substantive page rows for 9,074 of them. Absence from the
+corpus does not by itself show that the campaign lacked a website, that
+the Internet Archive had no captures, or that a collection attempt
+failed. The historical source only preserves URL evidence for part of
+the population.</p>
+<p>The universe and provenance files distinguish these cases. In
+particular, <code>legacy_no_url_record</code> means that the staged
+inputs contain no historical URL record for that candidate-year. It does
+not mean that a search was attempted and returned no URL.
+<code>valid_url_no_capture_unknown_reason</code> means a valid URL is
+recorded but the released evidence does not establish why no page
+appears. These two values apply to 2002 through 2024 only.</p>
+<p>Reviewed captures unrelated to the assigned campaign remain in the
+universe with <code>capture_status = invalid_capture_excluded</code>,
+but they do not appear in the substantive corpus or captured panels.
+Reviewed date adjudication can retain an inclusive part of a
+candidate-year’s capture history when a website changes to a different
+campaign during the year. The provenance file records both forms of
+adjudication.</p>
+<h3 id="collection">2026 collection</h3>
+<p>The 2026 population has 3,656 candidate-years. 2,459 have a website
+URL, and 1,726 have page text in the corpus (98,933 page rows; 1,682 of
+them have <code>text_quality = usable</code> in the candidate-year
+panel). Of the 954 general-election candidates, 705 have page text. The
+2026 rows differ from the earlier years in three ways.</p>
+<p><strong>Source.</strong> For 2002 through 2024, all text comes from
+the Internet Archive. For 2026, the project also copied each campaign
+website directly, from September 14, 2026 through November 5, 2026
+(67,463 page rows). Archived copies of 2026 start in January 2026
+(31,470 page rows). <code>capture_source</code> is <code>live</code> for
+a direct copy and <code>wayback</code> for an archived copy.
+<code>snap_url</code> is missing for a live row, because no archived
+copy exists for it; <code>urlkey</code> gives the page address.</p>
+<p><strong>Frequency.</strong> From September 14, each 2026 website has
+a direct copy about every 30 days, and a copy on the day before and the
+day after an election of the candidate’s state. In practice these are
+the days around the general election of November 3. Copies around the
+primaries come from the Internet Archive, at the dates the archive
+holds; all primaries but one (Delaware, September 15) took place before
+September 14. A candidate has several dated copies (median 6). For about
+150 candidates the project also copied the homepage alone on most days,
+until the name check passed; count copies with more than one page if the
+number of copies matters. <code>snapshot_id</code> identifies one copy
+of one website, and <code>date</code> is the time of each page.
+<code>panel_snapshot_day.parquet</code> holds the measures for each copy
+day. <code>panel_candidate_year.csv</code> keeps the copy with the most
+text, as in the earlier years; <code>sel_snapshot_id</code> names that
+copy. <code>event_pairs_2026.csv</code> names, for each candidate and
+election event, the nearest complete copy within 30 days before and
+after the event. Of the 2,359 candidate-events with a copy on both
+sides, 1,265 are general-election pairs (almost all direct copies), 707
+are primary pairs (almost all archived copies), and 387 are pairs for
+another event type (runoff, nonpartisan primary, convention, special
+election).</p>
+<p><strong>Search record.</strong> For 2026, the project searched for a
+website for each candidate and recorded each failed copy. The provenance
+file therefore uses three status values that do not occur before 2026:
+<code>no_url_found</code>, <code>valid_url_no_usable_capture</code>
+(with the cause in <code>collection_failure_reason</code>), and
+<code>captured_under_other_fec_id</code>.</p>
+<p>A 2026 copy is in the corpus only if its homepage text names the
+candidate (family name and given name, or a listed short form of the
+given name). The other pages of the copy are not checked one by one. The
+corpus omits five kinds of pages: pages on a host that is not a campaign
+website (a news article, a social profile, a business website, or an
+office page that the FEC record names); archived addresses with a query
+string that the collection stored as a homepage; two pages of one site
+that held injected link text; gambling advertisements on a lapsed or
+compromised campaign address; and pages without campaign text (the bot
+check of a host, account pages of a site builder, and shop carts). A
+page that holds campaign text and a few advertisement links stays. Seven
+candidates have no page left after these rules and are not in the
+corpus; <code>collection_failure_reason</code> names the rule for five
+of them.</p>
+<p><code>page_type</code> follows the same URL rule as the earlier
+years. For 2026, <code>page_type_context</code> adds the type that the
+link to the page implies (a page reached from the menu entry “Issues” is
+<code>issues</code>). The extracted issue and biography records use
+both; <code>extraction_route</code> shows the route of each page.</p>
+<h3 id="construction-and-derived-measures">Construction and derived
+measures</h3>
+<p>The rest of this section describes 2002 through 2024. Campaign URLs
+came from historical FEC and Wikidata collection records. The crawler
+queried election-year Wayback records, retrieved the homepage, and
+followed same-domain links one level deep. The eight page types are
+<code>homepage</code>, <code>issues</code>, <code>biography</code>,
+<code>news</code>, <code>endorsements</code>,
+<code>constituent_services</code>, <code>action</code>, and
+<code>other</code>.</p>
+<p>The historical corpus combines collection runs made under different
+snapshot selection rules. The current crawler keeps the latest record
+for each normalized URL within a three-month bucket, then applies a
+temporally stratified cap of 200 selected snapshots per candidate-year.
+These current settings must not be projected backward onto every
+released row. The release does not contain the complete CDX query
+responses needed to determine whether a historical cap bound or why an
+attempted collection failed.</p>
+<p><code>panel_candidate_year.csv</code> selects the snapshot timestamp
+whose pages contain the most extracted characters. It uses the later
+timestamp when totals tie and then concatenates pages in a fixed
+page-type order. <code>text_quality</code> describes the length and
+placeholder content of that selected extraction. It is not a judgment
+about whether the website belongs to the candidate.</p>
+<p>The ICPSR-compatible measures first apply the replicated ICPSR text
+cleaning rule to each page. They drop pages with no surviving cleaned
+text, average page measures within a snapshot day, and then average the
+daily values within a candidate-year. Homepage and pre-election variants
+repeat this calculation for their stated scopes. Election Day is
+included in the pre-election period.</p>
+<p>The 31 candidate-year topic shares use a frozen supervised classifier
+trained on U.S. Manifesto Project version 2021-1 quasi-sentences. The
+model is a TF-IDF plus radial-basis SVM with fixed class mapping and
+random seed. It scores one concatenated cleaned candidate-year document,
+with a separate homepage document. No released topic value depends on a
+commercial language-model API.</p>
+<p><code>panel_snapshot_day.parquet</code> exposes the daily
+intermediate data. Every candidate-day has one <code>all</code> row and
+one row for each observed page type. Its ICPSR-compatible text measures
+are page means within that day and scope. Its <code>day_topic_*</code>
+shares instead score one cleaned document per day and scope.
+Consequently, averaging <code>day_topic_*</code> values does not
+reproduce the candidate-year <code>icpsr_topic_*</code> values.</p>
+<h3 id="use">Use</h3>
+<p>Use the files according to the question:</p>
+<ul>
+<li>Use <code>candidate_year_universe.csv</code> or its identical
+<code>release_roster.csv</code> alias as the denominator for population,
+URL, and capture analyses.</li>
+<li>Use <code>candidate_year_provenance.csv</code> to distinguish
+absence of evidence from an observed zero, an unsupported text measure,
+or an adjudicated exclusion.</li>
+<li>Use <code>raw_corpus.parquet</code> when page text, URLs, or exact
+capture timestamps are required.</li>
+<li>Use <code>panel_snapshot_day.parquet</code> for timing analyses and
+for diagnostics that should not load or duplicate the text.</li>
+<li>Use <code>panel_candidate_year.csv</code> for one selected text
+observation per candidate-year.</li>
+<li>Use <code>panel_icpsr_compat.csv</code> for measures designed to
+append to ICPSR 226001.</li>
+<li>Use <code>candidate_crosswalk.csv</code> for identity and
+external-score fields.</li>
+<li>Use <code>event_pairs_2026.csv</code> to compare a 2026 website
+before and after a primary, a runoff, or the general election. Join
+<code>pre_snapshot_id</code> and <code>post_snapshot_id</code> to
+<code>snapshot_id</code> in <code>raw_corpus.parquet</code>.</li>
+<li>Use the six extraction files, described in
+<code>candidate_extraction_codebook.md</code>, for issue statements,
+biography facts, and endorsements quoted from the pages. Keep one row
+per <code>candidate_record_key</code> before counting.</li>
+</ul>
+<p>For the ICPSR append, restrict this release to captured House
+candidate-years in 2018 through 2026 with
+<code>icpsr_compatible = TRUE</code>. A compact R function is available
+from the <a
+href="https://www.hannohilbig.com/candidatewebsites/merge_with_icpsr.R">project
+website</a>.</p>
+<p>Party coding differs by file for backward compatibility. The raw
+corpus, snapshot-day panel, and ICPSR-compatible panel use
+<code>democrat</code> and <code>republican</code>. The selected panel,
+crosswalk, universe, roster, and provenance files use <code>D</code> and
+<code>R</code>; the crosswalk also includes <code>party_full</code>.</p>
+<h3 id="limitations">Limitations</h3>
+<ul>
+<li>Wayback coverage is selective. Missing pages and dates need not be
+random across candidates, years, parties, or types of website.</li>
+<li>The released data record successful pages and a partial historical
+URL roster. They do not contain complete CDX availability, failure,
+retry, or legacy cap-binding logs.</li>
+<li>The collection covers the election year. A page captured after
+Election Day can reflect a changed or expired campaign domain. Use the
+pre-election measures or the snapshot timing fields when that
+distinction matters.</li>
+<li>Linked pages can come from nearby archive timestamps. A snapshot-day
+row is therefore a day-level grouping of observed pages, not proof of
+one perfectly synchronized live website.</li>
+<li><code>text_quality</code> evaluates extraction length and
+placeholder markers only. Capture identity is handled separately through
+adjudication.</li>
+<li><code>icpsr_ttr_approx</code>, <code>icpsr_mattr_approx</code>, and
+<code>icpsr_entropy_approx</code> are close replications rather than
+bit-for-bit reproductions of the original software.</li>
+<li>Topic shares measure issue emphasis, not a policy position or the
+truth of a campaign claim.</li>
+<li>2026: a direct copy can fail when a website blocks automatic
+requests; <code>collection_failure_reason</code> records this. The 2026
+corpus omits 242 archived pages whose stored body was compressed data,
+not text.</li>
+<li>2026: the archive continues to add copies of 2026 pages. A later
+version adds them, replaces the <code>on_ballot</code> source, and can
+change 2026 counts.</li>
+<li>2026: <code>bonica_rid</code> is carried from an earlier year of the
+same FEC ID and is missing for new candidates. The other DIME fields of
+the crosswalk (<code>cfscore</code>, <code>cfscore_dyn</code>,
+<code>dwnom1</code>, <code>dwnom2</code>, <code>ICPSR</code>,
+<code>NID</code>, <code>seat</code>, <code>dime_district</code>,
+<code>dime_ico</code>, <code>lname</code>, <code>fname</code>) are
+missing for each 2026 row.</li>
+<li>2026: a direct copy holds more pages than an archived copy. Text
+length and page counts are therefore not comparable between 2026 and the
+earlier years without a restriction on the pages.</li>
+<li>2026: the pages of one archived copy can have different archive
+dates. In <code>event_pairs_2026.csv</code>, 618 of 5,464 distinct
+copies span more than 24 hours; <code>pre_page_span_hours</code> and
+<code>post_page_span_hours</code> give the span.</li>
+<li>2026: the selected copy in <code>panel_candidate_year.csv</code> is
+from after Election Day for 46 percent of the 2026 rows (37 percent in
+2024).</li>
+<li>The extracted records were checked by a model coder and, in a sample
+of 481 rows, by a human coder. The human coder accepted 36 of 50 issue
+records, 18 of 20 biography records, and 50 of 50 endorsement records;
+see the extraction codebook.</li>
+</ul>
+    </main>
+  </div>
+</body>
+</html>
